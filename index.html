@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#14110F">
 <script>
 /* Old links like sweeneylending.com/#concession pointed at the tools. Send them to the toolkit's new address. */
-function toTool(){var h=(location.hash||"").slice(1);if(["home","build","concession","income","netsheet","lease","irrrl"].indexOf(h)>-1)location.replace("/toolkit/#"+h);}
+function toTool(){var h=(location.hash||"").slice(1);if(["home","build","concession","income","netsheet","lease","irrrl"].indexOf(h.split("?")[0])>-1)location.replace("/toolkit/#"+h);}
 toTool();window.addEventListener("hashchange",toTool);
 document.documentElement.className="js";
 </script>
