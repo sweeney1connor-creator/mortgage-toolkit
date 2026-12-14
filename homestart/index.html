@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sacramento HomeStart · Connor Sweeney</title>
-<meta name="description" content="Sacramento HomeStart: up to 100% financing, no monthly mortgage insurance and up to $15,000 forgiven over five years. Check any Sacramento or Placer County address.">
+<meta name="description" content="Sacramento HomeStart: up to 100% financing, no monthly mortgage insurance and up to $15,000 forgiven over five years. Check any address in Sacramento, Placer, Contra Costa or Napa County.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: plain, confident program sheet a broker hands a buyer
    IDEA: a lender's one-page program flyer, with the neighborhood map as its centerpiece
-   PICTURE: the eligible-tract map of Sacramento and Placer counties
+   PICTURE: the eligible-tract map of Sacramento, Placer, Contra Costa and Napa counties
    COLOUR and TYPE: Coast navy, Coast orange, Coast blue; Barlow Condensed titles, Montserrat body
    LAYOUT: navy hero with the three numbers, map band, how it works, FAQ, contact band */
 :root{color-scheme:light dark;
@@ -94,9 +94,9 @@ h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clam
     </div>
     <div class="hero">
       <div>
-        <p class="kick">🎄 Home for the holidays · Sacramento &amp; Placer counties</p>
+        <p class="kick">🎄 Home for the holidays · Sacramento, Placer, Contra Costa &amp; Napa</p>
         <h1>Sacramento HomeStart</h1>
-        <p class="lede">The best gift under the tree this year: a home loan with as little as $500 down and no monthly mortgage insurance. Type any Sacramento or Placer address below and the map tells you if it qualifies, and for which buyers.</p>
+        <p class="lede">The best gift under the tree this year: a home loan with as little as $500 down and no monthly mortgage insurance. Type any Sacramento, Placer, Contra Costa or Napa address below and the map tells you if it qualifies, and for which buyers.</p>
         <div class="cta">
           <a class="btn solid" href="#map">🎁 Check an address</a>
           <a class="btn line" href="#who">⭐ Who to send me</a>
@@ -142,7 +142,9 @@ h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clam
 .info .yes{color:var(--accentInk);font-weight:700}
 .tiers{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .tiers li{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink)}
-.tiers strong{white-space:nowrap;color:var(--ink)}
+.tiers strong{color:var(--ink)}
+.tiers em{font-style:normal;font-weight:700;color:var(--accentInk);white-space:nowrap}
+.tiers small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--ink2)}
 .or{font-size:13px;color:var(--muted);text-align:center}
 .check{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .check h3{font-family:var(--fd);text-transform:uppercase;font-size:26px;line-height:1.05}
@@ -179,11 +181,11 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
 <section class="sec" id="map"><div class="wrap">
   <div class="head">
     <h2>Does this home qualify? Check it twice</h2>
-    <p>Every home in Sacramento and Placer counties can work. The address decides who qualifies: in the orange neighborhoods, buyers can earn more and still use HomeStart. Type an address and you'll see whether it qualifies, which buyers fit and the income limit for each.</p>
+    <p>Every home in Sacramento, Placer, Contra Costa and Napa counties can work. The address decides who qualifies: in the orange neighborhoods, buyers can earn more and still use HomeStart. Type an address and you'll see whether it qualifies, every way a buyer can qualify there and the income limit for each.</p>
     <button type="button" class="lvbtn" data-lv>What do the tract levels mean?</button>
   </div>
   <div class="mapgrid">
-    <div class="mapbox" id="mapbox"><div id="lmap" role="region" aria-label="Street map of Sacramento and Placer counties with qualifying census tracts shaded orange"></div>
+    <div class="mapbox" id="mapbox"><div id="lmap" role="region" aria-label="Street map of Sacramento, Placer, Contra Costa and Napa counties with qualifying census tracts shaded orange"></div>
       <div class="legend"><span><i style="background:#FF4300"></i>Low income tract</span><span><i style="background:#FF8A55"></i>Moderate income tract</span><button type="button" class="lvbtn" data-lv>What these mean</button></div>
     </div>
     <div class="check">
@@ -211,7 +213,7 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
       <p class="or">Rather text? <a href="sms:+19168465567">(916) 846-5567</a></p>
     </div>
   </div>
-  <p class="note">Tract income levels from the FFIEC 2026 census data; boundaries from the U.S. Census Bureau. Address search by OpenStreetMap. Low or moderate income tracts: 149 of Sacramento County's 363, and 9 of Placer County's 92. Always confirm a specific address before writing an offer.</p>
+  <p class="note">Tract income levels from the FFIEC 2026 census data; boundaries from the U.S. Census Bureau. Address search by OpenStreetMap. Low or moderate income tracts: 149 of Sacramento County's 363, 9 of Placer County's 92, 89 of Contra Costa County's 242 and 8 of Napa County's 40. Always confirm a specific address before writing an offer.</p>
 </div></section>
 
 <style>
@@ -228,8 +230,8 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
   <div class="head"><h2>Who's on the nice list</h2><p>These are the buyers HomeStart was made for. If one of them comes to mind, check their address on the map, then send them my way.</p></div>
   <ul class="who">
     <li><b>Renters with steady pay, little saved</b><p>Good job, on-time rent, but no 3% to 5% down payment yet. They need as little as $500 plus two months of payments in the bank.</p></li>
-    <li><b>First-generation buyers</b><p>Their parents never owned a home. They get the highest income limits, up to $248K in the orange neighborhoods.</p></li>
-    <li><b>Buyers in the orange neighborhoods</b><p>Even if they're not first-generation, a home in a low-to-moderate area lets them earn up to $186K and still qualify.</p></li>
+    <li><b>First-generation buyers</b><p>Their parents never owned a home. They get the highest income limits, up to $248K in Sacramento and Placer's orange neighborhoods and more in Contra Costa and Napa.</p></li>
+    <li><b>Buyers in the orange neighborhoods</b><p>Even if they're not first-generation, a home in a low-to-moderate area lets them earn up to $186K in Sacramento and Placer, and more in Contra Costa and Napa, and still qualify.</p></li>
     <li><b>Buyers who hate paying PMI</b><p>Putting a little down on a regular loan adds monthly mortgage insurance. HomeStart has none, which can lower the payment.</p></li>
     <li><b>Buyers short on closing costs</b><p>Up to $15,000 forgivable second, while funds last, for closing costs, down payment or a rate buydown.</p></li>
     <li><b>Past owners starting over</b><p>Not just for first-time buyers. If they don't own any other home when they close, they can use it.</p></li>
@@ -248,7 +250,7 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="head"><h2>How it works</h2></div>
   <ol class="steps">
-    <li><i>Step one</i><b>Find the home</b><p>Shop anywhere in Sacramento or Placer County. When a house looks right, send me the address and I'll check the tract.</p></li>
+    <li><i>Step one</i><b>Find the home</b><p>Shop anywhere in Sacramento, Placer, Contra Costa or Napa County. When a house looks right, send me the address and I'll check the tract.</p></li>
     <li><i>Step two</i><b>Check your numbers</b><p>I review income against the area limit, credit and the property, then show you the payment and cash to close.</p></li>
     <li><i>Step three</i><b>Write a stronger offer</b><p>Go in with a pre-approval and real figures, with or without your own down payment.</p></li>
   </ol>
@@ -272,7 +274,7 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     <details><summary>How does the $15,000 work?</summary><p>It's a second loan at 0% with no monthly payment. It can cover down payment, closing costs or a rate buydown. Each full year you live in the home, 20% is forgiven, so it's gone after five years. If you sell or cash-out refinance sooner, you repay the part not yet forgiven. The forgiven amount is reported to the IRS each year, so ask your tax preparer how it affects you.</p></details>
     <details><summary>Does it help if I put money down anyway?</summary><p>Yes. Most conventional loans with under 20% down add monthly mortgage insurance. This one doesn't, so you keep that savings even with your own down payment, plus the closing-cost help.</p></details>
     <details><summary>Is there an income limit?</summary><p>Yes, based on the area's median family income. The limit is higher for first-generation buyers or in low-to-moderate income tracts, and highest when both apply. Every borrower's income counts. Send me yours and I'll tell you where you stand.</p></details>
-    <details><summary>Can I buy anywhere in Sacramento or Placer County?</summary><p>Yes, for a home you'll live in. The neighborhood decides which income limit applies, not whether you can use the program. Nearby counties like El Dorado and Yolo aren't covered, but I have other options there.</p></details>
+    <details><summary>Which areas does HomeStart cover?</summary><p>Any home you'll live in within Sacramento, Placer, Contra Costa or Napa County. The neighborhood decides which income limit applies, not whether you can use the program. Income limits follow each county's median, so they run higher in Contra Costa and Napa. For homes in El Dorado, Yolo and other nearby counties, I have other programs that may fit.</p></details>
     <details><summary>Does a qualifying address mean I'm approved?</summary><p>No. Your income, credit, two years of steady work and the property itself still need to meet the program guidelines.</p></details>
   </div>
 </div></section>
@@ -321,7 +323,7 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
 <dialog class="lv" id="lvd" aria-labelledby="lvh">
   <div class="in">
     <h3 id="lvh">What the tract levels mean</h3>
-    <p>Every census tract gets a level based on its median family income compared with the area's. The 2026 area median is about $124,000.</p>
+    <p>Every census tract gets a level based on its median family income compared with the area's. The 2026 area median is about $124,000 in Sacramento and Placer, $162,800 in Contra Costa and $165,400 in Napa.</p>
     <table>
       <thead><tr><th>Tract level</th><th>Tract income vs. area</th></tr></thead>
       <tbody>
@@ -335,12 +337,13 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     <table>
       <thead><tr><th>Your situation</th><th>Income limit</th></tr></thead>
       <tbody>
-        <tr><td>Any eligible buyer, any tract</td><td class="n">100% of median (about $124K)</td></tr>
+        <tr><td>Any eligible buyer, any tract</td><td class="n">100% of median (about $124K in Sacramento and Placer)</td></tr>
         <tr><td>First-generation buyer, or a low or moderate tract</td><td class="n">150% (about $186K)</td></tr>
         <tr><td>First-generation buyer and a low or moderate tract</td><td class="n">200% (about $248K)</td></tr>
+        <tr><td>$15K forgivable second or FHA closing-cost grant</td><td class="n">80% (about $99K), or 150% to 200% in a low or moderate tract</td></tr>
       </tbody>
     </table>
-    <p>First-generation means you haven't owned a home in 3 years and your parents never owned one. All borrowers' income counts. I confirm exact limits for your household before you write an offer.</p>
+    <p>First-generation means you haven't owned a home in 3 years and your parents never owned one. All borrowers' income counts. In Contra Costa and Napa the same percentages apply to the higher county median, and the map shows those dollar amounts. I confirm exact limits for your household before you write an offer.</p>
     <button type="button" class="x" id="lvx">Close</button>
   </div>
 </dialog>
@@ -348,7 +351,7 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
 <script>
 {
   const info=document.getElementById('info');
-  const map=L.map('lmap',{scrollWheelZoom:false}).setView([38.72,-121.25],9);
+  const map=L.map('lmap',{scrollWheelZoom:false}).setView([38.45,-121.65],8);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   map.on('focus',()=>map.scrollWheelZoom.enable());
   const LV={L:'Low income',M:'Moderate income',I:'Middle income',P:'Upper income',U:'Not rated'};
@@ -356,25 +359,36 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
   const style=f=>f.properties.county?({color:'#04314E',weight:1.5,dashArray:'5 5',fillOpacity:0,opacity:.6}):({color:'#fff',weight:.6,fillColor:f.properties.l==='L'?'#FF4300':'#FF8A55',fillOpacity:lmi(f.properties.l)?.45:0,opacity:lmi(f.properties.l)?.9:.25});
   let layer,sel,pin;
   function summary(f){
-    if(!f)return 'Outside Sacramento and Placer counties';
-    const p=f.properties;
-    if(p.county)return p.county+' County, standard tract (any buyer to $124K, first-gen to $186K)';
-    return (p.c||'Sacramento')+' County tract '+p.t+', '+LV[p.l]+(lmi(p.l)?' (any buyer to $186K, first-gen to $248K)':' (any buyer to $124K, first-gen to $186K)');
+    if(!f)return 'Outside the HomeStart service area';
+    const p=f.properties,county=p.county||p.c||'Sacramento',isL=!p.county&&lmi(p.l);
+    const w=ways(county,isL).map(x=>x[0]+' '+x[1]).join('; ');
+    return county+' County'+(p.county?', standard tract':' tract '+p.t+', '+LV[p.l])+' ('+w+')';
   }
-  const TIER={std:[['Any eligible buyer','up to $124K'],['First-generation buyer','up to $186K']],lmi:[['Any eligible buyer','up to $186K'],['First-generation buyer','up to $248K']]};
+  const AMI={Sacramento:124000,Placer:124000,'Contra Costa':162800,Napa:165400};
+  const K=n=>'$'+Math.round(n/1000)+'K';
+  function ways(county,isL){
+    const m=AMI[county]||124000;
+    if(isL)return[
+      ['Any eligible buyer','up to '+K(m*1.5),'HomeStart with as little as $500 down and no monthly mortgage insurance. This neighborhood also unlocks the $15K forgivable second, or the FHA closing-cost grant, at the same income.'],
+      ['First-generation buyer','up to '+K(m*2),'The highest limit there is: HomeStart plus the $15K forgivable second for buyers whose parents never owned a home.']];
+    return[
+      ['Any eligible buyer','up to '+K(m),'HomeStart with as little as $500 down and no monthly mortgage insurance.'],
+      ['First-generation buyer','up to '+K(m*1.5),'The same loan with a higher income limit, for buyers who haven\'t owned in 3 years and whose parents never owned a home.'],
+      ['Household under '+K(m*0.8),'adds $15K','The $15K forgivable second toward down payment or closing costs, or the FHA closing-cost grant.']];
+  }
   function show(f,lyr){
     if(sel)layer.resetStyle(sel);sel=null;
     if(lyr&&!(f&&f.properties.county)){sel=lyr;lyr.setStyle({color:'#04314E',weight:3})}
     info.textContent='';const b=document.createElement('b');const s=document.createElement('span');const d=document.createElement('div');d.style.cssText='margin-top:6px;font-size:13px';
-    if(!f){b.textContent='Outside the HomeStart area';s.textContent='HomeStart covers Sacramento and Placer counties. Text me the address and I\'ll tell you which other programs fit there.';info.append(b,s);return}
-    const p=f.properties,isL=!p.county&&lmi(p.l);
+    if(!f){b.textContent='This address is outside the HomeStart service area';s.textContent='HomeStart covers homes in Sacramento, Placer, Contra Costa and Napa counties. I work with other programs that may fit this home, and I\'m glad to recommend the best one.';info.append(b,s);return}
+    const p=f.properties,county=p.county||p.c||'Sacramento',isL=!p.county&&lmi(p.l);
     b.textContent='🎉 This home qualifies for HomeStart';
     s.className=isL?'yes':'';
-    s.textContent=isL?'It\'s in a low-to-moderate income neighborhood, so buyers can earn more and still qualify.':'It\'s in a standard neighborhood, so the regular income limits apply.';
+    s.textContent=isL?'It\'s in a low-to-moderate income neighborhood, so buyers can earn more and still qualify, and the extra help opens up. Here\'s every way a buyer can qualify:':'It\'s in a standard neighborhood. Here\'s every way a buyer can qualify:';
     const ul=document.createElement('ul');ul.className='tiers';
-    for(const[w,lim]of TIER[isL?'lmi':'std']){const li=document.createElement('li');const t=document.createElement('span');t.textContent=w;const v=document.createElement('strong');v.textContent=lim;li.append(t,v);ul.append(li)}
-    const where=p.county?p.county+' County':(p.c||'Sacramento')+' County · tract '+p.t+' · '+LV[p.l]+(p.p?' ('+Number(p.p).toFixed(0)+'% of area median)':'');
-    d.textContent=where+'. Household income for everyone on the loan. I confirm the exact limit before you write an offer.';
+    for(const[w,lim,what]of ways(county,isL)){const li=document.createElement('li');const t=document.createElement('span');const h=document.createElement('strong');h.textContent=w;const v=document.createElement('em');v.textContent=' · '+lim;const x=document.createElement('small');x.textContent=what;t.append(h,v,x);li.append(t);ul.append(li)}
+    const where=p.county?p.county+' County':county+' County · tract '+p.t+' · '+LV[p.l]+(p.p?' ('+Number(p.p).toFixed(0)+'% of area median)':'');
+    d.textContent=where+'. Limits count household income for everyone on the loan, and the buyer can\'t own another home at closing. I confirm the exact numbers before you write an offer.';
     info.append(b,s,ul,d);
   }
   function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
@@ -399,7 +413,7 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     info.textContent='Looking up that address…';
     let result='Address not found on the map';
     try{
-      const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-121.87,39.33,-119.98,38.01&q='+encodeURIComponent(addr);
+      const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-122.66,39.33,-119.98,37.70&q='+encodeURIComponent(addr);
       const r=await fetch(u,{headers:{'Accept':'application/json'}});const j=await r.json();
       if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='Address not found';info.append(b,'I got your details and will check it myself and get back to you.')}
       else{
