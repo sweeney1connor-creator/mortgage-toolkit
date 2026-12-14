@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sacramento HomeStart · Connor Sweeney</title>
-<meta name="description" content="Sacramento HomeStart: up to 100% financing, no monthly mortgage insurance and up to $15,000 forgiven over five years. Check any Sacramento County address.">
+<meta name="description" content="Sacramento HomeStart: up to 100% financing, no monthly mortgage insurance and up to $15,000 forgiven over five years. Check any Sacramento or Placer County address.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: plain, confident program sheet a broker hands a buyer
    IDEA: a lender's one-page program flyer, with the neighborhood map as its centerpiece
-   PICTURE: the eligible-tract map of Sacramento County
+   PICTURE: the eligible-tract map of Sacramento and Placer counties
    COLOUR and TYPE: Coast navy, Coast orange, Coast blue; Barlow Condensed titles, Montserrat body
    LAYOUT: navy hero with the three numbers, map band, how it works, FAQ, contact band */
 :root{color-scheme:light dark;
@@ -68,9 +68,9 @@ h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clam
     </div>
     <div class="hero">
       <div>
-        <p class="kick">Specialty program · Sacramento County</p>
+        <p class="kick">Specialty program · Sacramento &amp; Placer counties</p>
         <h1>Sacramento HomeStart</h1>
-        <p class="lede">A community home loan for owner-occupied purchases anywhere in Sacramento County. Little or nothing down, no monthly mortgage insurance, and up to $15,000 of help that is forgiven over five years. Buy in a qualifying neighborhood and the income limit goes up.</p>
+        <p class="lede">A community home loan for owner-occupied purchases anywhere in Sacramento or Placer County. Little or nothing down, no monthly mortgage insurance, and up to $15,000 of help that is forgiven over five years. Buy in a qualifying neighborhood and the income limit goes up.</p>
         <div class="cta">
           <a class="btn solid" href="#contact">See if you qualify →</a>
           <a class="btn line" href="#map">View eligible neighborhoods</a>
@@ -118,34 +118,64 @@ h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clam
 .out.on{display:block}
 .out b{user-select:all;color:var(--ink)}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
+.lvbtn{align-self:flex-start;background:none;border:0;padding:4px 0;font:600 13.5px var(--fb);color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.legend .lvbtn{min-height:0;padding:2px 0 0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:400px){.row2{grid-template-columns:minmax(0,1fr)}}
+.check select{width:100%;min-height:46px;font:16px var(--fb);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px!important;font-weight:500!important;color:var(--ink2)}
+.consent input{width:20px;min-height:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.priv{font-size:12.5px!important;color:var(--muted)!important}
+.err{color:var(--accentInk);font-size:13.5px;font-weight:600;display:none}.err.on{display:block}
+.hp{position:absolute;left:-9999px}
+dialog.lv{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:14px;padding:0;background:var(--surface);color:var(--ink)}
+dialog.lv::backdrop{background:rgba(2,26,41,.55)}
+.lv .in{padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.lv h3{font-family:var(--fd);text-transform:uppercase;font-size:28px;line-height:1.05}
+.lv p{color:var(--ink2);font-size:14.5px}
+.lv table{width:100%;border-collapse:collapse;font-size:14px}
+.lv th,.lv td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv th{font-size:12px;color:var(--muted);font-weight:600}
+.lv td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lv .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lv .x{align-self:flex-end;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 16px;font:700 14px var(--fb);color:var(--ink);cursor:pointer}
 </style>
 <section class="sec" id="map"><div class="wrap">
   <div class="head">
     <h2>Neighborhoods with higher income limits</h2>
-    <p>Homes anywhere in Sacramento County can qualify. In low-to-moderate income census tracts, buyers can earn more and still qualify: up to 150% of the area median income, or 200% for first-generation buyers. Tracts can change from one street to the next, so confirm the exact address with me before writing an offer.</p>
+    <p>Homes anywhere in Sacramento or Placer County can qualify. In low-to-moderate income census tracts, buyers can earn more and still qualify: up to 150% of the area median income, or 200% for first-generation buyers. Tracts can change from one street to the next, so confirm the exact address with me before writing an offer.</p>
+    <button type="button" class="lvbtn" data-lv>What do the tract levels mean?</button>
   </div>
   <div class="mapgrid">
-    <div class="mapbox" id="mapbox"><div id="lmap" role="region" aria-label="Street map of Sacramento County with qualifying census tracts shaded orange"></div>
-      <div class="legend"><span><i style="background:#FF4300"></i>Low income tract</span><span><i style="background:#FF8A55"></i>Moderate income tract</span></div>
+    <div class="mapbox" id="mapbox"><div id="lmap" role="region" aria-label="Street map of Sacramento and Placer counties with qualifying census tracts shaded orange"></div>
+      <div class="legend"><span><i style="background:#FF4300"></i>Low income tract</span><span><i style="background:#FF8A55"></i>Moderate income tract</span><button type="button" class="lvbtn" data-lv>What these mean</button></div>
     </div>
     <div class="check">
       <h3>Check a property</h3>
-      <div class="info" id="info" role="status"><b>Search an address or tap the map</b>See the tract and which income limit applies.</div>
-      <form id="srch" novalidate style="display:flex;flex-direction:column;gap:10px">
-        <label for="q">Look up an address</label>
-        <input id="q" autocomplete="street-address" placeholder="123 Main St, Sacramento, CA 95817" maxlength="200">
+      <div class="info" id="info" role="status"><b>Check an address or tap the map</b>See the tract and which income limit applies.</div>
+      <form id="srch" name="homestart-check" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:10px">
+        <input type="hidden" name="form-name" value="homestart-check">
+        <input type="hidden" name="tract-result" id="tres" value="">
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label for="q">Property address</label>
+        <input id="q" name="address" autocomplete="street-address" placeholder="123 Main St, Roseville, CA 95678" maxlength="200" required>
+        <label for="nm">Your name</label>
+        <input id="nm" name="name" autocomplete="name" maxlength="100" required>
+        <div class="row2">
+          <div style="display:flex;flex-direction:column;gap:6px"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" maxlength="120"></div>
+        </div>
+        <label for="role">I'm a</label>
+        <select id="role" name="role"><option>Home buyer</option><option>Real estate agent</option><option>Other</option></select>
+        <label class="consent"><input type="checkbox" name="ok-to-text" value="yes"> Connor can call or text me about this home. Not required.</label>
+        <p class="err" id="err" role="alert"></p>
         <button class="btn solid" type="submit">Check address</button>
+        <p class="priv">Your details go only to Connor Sweeney, to follow up on this home search.</p>
       </form>
-      <p class="or">or</p>
-      <form id="chk" novalidate style="display:flex;flex-direction:column;gap:10px">
-        <label for="addr">Send me the address</label>
-        <input id="addr" autocomplete="street-address" placeholder="123 Main St, Sacramento, CA 95817" maxlength="200">
-        <button class="btn line" style="color:var(--ink);border-color:var(--line)" type="submit">Ask Connor to check it</button>
-        <div class="out" id="out" role="status"></div>
-      </form>
+      <p class="or">Rather text? <a href="sms:+19168465567">(916) 846-5567</a></p>
     </div>
   </div>
-  <p class="note">Tract income levels from the FFIEC 2026 Census Tract List; boundaries from the U.S. Census Bureau. Address search by OpenStreetMap. 149 of Sacramento County's 363 tracts are low or moderate income. Always confirm a specific address before writing an offer.</p>
+  <p class="note">Tract income levels from the FFIEC 2026 census data; boundaries from the U.S. Census Bureau. Address search by OpenStreetMap. Low or moderate income tracts: 149 of Sacramento County's 363, and 9 of Placer County's 92. Always confirm a specific address before writing an offer.</p>
 </div></section>
 
 <style>
@@ -159,7 +189,7 @@ h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clam
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="head"><h2>How it works</h2></div>
   <ol class="steps">
-    <li><i>Step one</i><b>Find the home</b><p>Shop anywhere in Sacramento County. When a house looks right, send me the address and I'll check the tract.</p></li>
+    <li><i>Step one</i><b>Find the home</b><p>Shop anywhere in Sacramento or Placer County. When a house looks right, send me the address and I'll check the tract.</p></li>
     <li><i>Step two</i><b>Check your numbers</b><p>I review income against the area limit, credit and the property, then show you the payment and cash to close.</p></li>
     <li><i>Step three</i><b>Write a stronger offer</b><p>Go in with a pre-approval and real figures, with or without your own down payment.</p></li>
   </ol>
@@ -182,8 +212,8 @@ h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clam
     <details><summary>Is it really zero down?</summary><p>Financing can go up to 100% of the price. You put in at least $500 of your own money and keep two months of payments in reserve after closing. Gifts can help with the reserves.</p></details>
     <details><summary>How does the $15,000 work?</summary><p>It's a second loan at 0% with no monthly payment. It can cover down payment, closing costs or a rate buydown. Each full year you live in the home, 20% is forgiven, so it's gone after five years. If you sell or cash-out refinance sooner, you repay the part not yet forgiven. The forgiven amount is reported to the IRS each year, so ask your tax preparer how it affects you.</p></details>
     <details><summary>Does it help if I put money down anyway?</summary><p>Yes. Most conventional loans with under 20% down add monthly mortgage insurance. This one doesn't, so you keep that savings even with your own down payment, plus the closing-cost help.</p></details>
-    <details><summary>Is there an income limit?</summary><p>Yes, based on Sacramento County's median family income. The limit is higher in low-to-moderate income tracts and higher still for first-generation buyers. Every borrower's income counts. Send me yours and I'll tell you where you stand.</p></details>
-    <details><summary>Can I buy anywhere in Sacramento County?</summary><p>Yes, for a home you'll live in. The neighborhood decides which income limit applies, not whether you can use the program.</p></details>
+    <details><summary>Is there an income limit?</summary><p>Yes, based on the area's median family income. The limit is higher for first-generation buyers or in low-to-moderate income tracts, and highest when both apply. Every borrower's income counts. Send me yours and I'll tell you where you stand.</p></details>
+    <details><summary>Can I buy anywhere in Sacramento or Placer County?</summary><p>Yes, for a home you'll live in. The neighborhood decides which income limit applies, not whether you can use the program. Nearby counties like El Dorado and Yolo aren't covered, but I have other options there.</p></details>
     <details><summary>Does a qualifying address mean I'm approved?</summary><p>No. Your income, credit, two years of steady work and the property itself still need to meet the program guidelines.</p></details>
   </div>
 </div></section>
@@ -226,63 +256,101 @@ h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clam
   </div>
 </footer>
 
+<dialog class="lv" id="lvd" aria-labelledby="lvh">
+  <div class="in">
+    <h3 id="lvh">What the tract levels mean</h3>
+    <p>Every census tract gets a level based on its median family income compared with the area's. The 2026 area median is about $124,000.</p>
+    <table>
+      <thead><tr><th>Tract level</th><th>Tract income vs. area</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#FF4300"></span>Low</td><td class="n">under 50%</td></tr>
+        <tr><td><span class="sw" style="background:#FF8A55"></span>Moderate</td><td class="n">50% to 80%</td></tr>
+        <tr><td><span class="sw" style="border:1px solid var(--line)"></span>Middle</td><td class="n">80% to 120%</td></tr>
+        <tr><td><span class="sw" style="border:1px solid var(--line)"></span>Upper</td><td class="n">120% and up</td></tr>
+      </tbody>
+    </table>
+    <p><strong>What it means for you:</strong> low and moderate tracts raise the household income limit.</p>
+    <table>
+      <thead><tr><th>Your situation</th><th>Income limit</th></tr></thead>
+      <tbody>
+        <tr><td>Any eligible buyer, any tract</td><td class="n">100% of median (about $124K)</td></tr>
+        <tr><td>First-generation buyer, or a low or moderate tract</td><td class="n">150% (about $186K)</td></tr>
+        <tr><td>First-generation buyer and a low or moderate tract</td><td class="n">200% (about $248K)</td></tr>
+      </tbody>
+    </table>
+    <p>First-generation means you haven't owned a home in 3 years and your parents never owned one. All borrowers' income counts. I confirm exact limits for your household before you write an offer.</p>
+    <button type="button" class="x" id="lvx">Close</button>
+  </div>
+</dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
   const info=document.getElementById('info');
-  const map=L.map('lmap',{scrollWheelZoom:false}).setView([38.55,-121.4],10);
+  const map=L.map('lmap',{scrollWheelZoom:false}).setView([38.72,-121.25],9);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   map.on('focus',()=>map.scrollWheelZoom.enable());
   const LV={L:'Low income',M:'Moderate income',I:'Middle income',P:'Upper income',U:'Not rated'};
   const lmi=l=>l==='L'||l==='M';
-  const style=f=>({color:'#fff',weight:.6,fillColor:f.properties.l==='L'?'#FF4300':'#FF8A55',fillOpacity:lmi(f.properties.l)?.45:0,opacity:lmi(f.properties.l)?.9:.25});
+  const style=f=>f.properties.county?({color:'#04314E',weight:1.5,dashArray:'5 5',fillOpacity:0,opacity:.6}):({color:'#fff',weight:.6,fillColor:f.properties.l==='L'?'#FF4300':'#FF8A55',fillOpacity:lmi(f.properties.l)?.45:0,opacity:lmi(f.properties.l)?.9:.25});
   let layer,sel,pin;
+  function summary(f){
+    if(!f)return 'Outside Sacramento and Placer counties';
+    const p=f.properties;
+    if(p.county)return p.county+' County, standard tract';
+    return (p.c||'Sacramento')+' County tract '+p.t+', '+LV[p.l]+(lmi(p.l)?' (higher limit)':' (standard limit)');
+  }
   function show(f,lyr){
-    if(sel)layer.resetStyle(sel);sel=lyr;if(lyr)lyr.setStyle({color:'#04314E',weight:3});
+    if(sel)layer.resetStyle(sel);sel=null;
+    if(lyr&&!(f&&f.properties.county)){sel=lyr;lyr.setStyle({color:'#04314E',weight:3})}
     info.textContent='';const b=document.createElement('b');const s=document.createElement('span');const d=document.createElement('div');d.style.cssText='margin-top:6px;font-size:13px';
-    if(!f){b.textContent='Outside Sacramento County';s.textContent='This map covers Sacramento County. Send me the address and I\'ll check other counties.';info.append(b,s);return}
-    const p=f.properties;b.textContent='Census tract '+p.t;
-    if(lmi(p.l)){s.className='yes';s.textContent='Low-to-moderate income tract: higher income limit applies (150% of median, 200% for first-generation buyers).'}
-    else s.textContent='Standard income limit applies (100% of median). The program can still be used here.';
+    if(!f){b.textContent='Outside Sacramento and Placer counties';s.textContent='HomeStart covers Sacramento and Placer counties. Text me the address and I\'ll tell you what else fits there.';info.append(b,s);return}
+    const p=f.properties;
+    if(p.county){b.textContent=p.county+' County';s.textContent='Standard tract: the income limit is 100% of the area median, or 150% for first-generation buyers. The program can be used here.';info.append(b,s);return}
+    b.textContent=(p.c||'Sacramento')+' County · tract '+p.t;
+    if(lmi(p.l)){s.className='yes';s.textContent='Low-to-moderate income tract: the income limit goes up to 150% of the area median, or 200% for first-generation buyers.'}
+    else s.textContent='Standard tract: the income limit is 100% of the area median, or 150% for first-generation buyers. The program can be used here.';
     d.textContent=LV[p.l]+(p.p?' · tract income '+Number(p.p).toFixed(1)+'% of area median':'');info.append(b,s,d);
   }
   function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
   function inPoly(x,y,poly){if(!inRing(x,y,poly[0]))return false;for(let k=1;k<poly.length;k++)if(inRing(x,y,poly[k]))return false;return true}
   function find(lat,lng){let hit=null;layer.eachLayer(l=>{if(hit)return;const g=l.feature.geometry,ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;if(ps.some(p=>inPoly(lng,lat,p)))hit=l});return hit}
   fetch('/homestart/tracts.json').then(r=>r.json()).then(gj=>{
-    layer=L.geoJSON(gj,{style,onEachFeature:(f,l)=>l.on('click',()=>show(f,l))}).addTo(map);
-  }).catch(()=>{info.textContent='The tract map did not load. Refresh the page or send me the address.'});
-  document.getElementById('srch').addEventListener('submit',async e=>{
-    e.preventDefault();const q=document.getElementById('q').value.trim();if(q.length<6||!layer)return;
+    layer=L.geoJSON(gj,{style,onEachFeature:(f,l)=>l.on('click',e=>{if(f.properties.county){const h=find(e.latlng.lat,e.latlng.lng);show(h?h.feature:f,h)}else show(f,l)})}).addTo(map);
+    layer.eachLayer(l=>{if(l.feature.properties.county)l.bringToBack()});
+  }).catch(()=>{info.textContent='The tract map did not load. Refresh the page or text me the address.'});
+
+  const form=document.getElementById('srch'),err=document.getElementById('err');
+  const q=document.getElementById('q'),nm=document.getElementById('nm'),ph=document.getElementById('ph'),em=document.getElementById('em');
+  function fail(t){err.textContent=t;err.className='err on'}
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();err.className='err';
+    const addr=q.value.trim();
+    if(addr.length<6)return fail('Enter the full street address, city and ZIP.');
+    if(nm.value.trim().length<2)return fail('Add your name so I know who to follow up with.');
+    const phone=ph.value.replace(/[^0-9]/g,''),mail=em.value.trim();
+    if(phone.length<10&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return fail('Add a phone number or an email.');
+    if(!layer)return fail('The map is still loading. Try again in a moment.');
     info.textContent='Looking up that address…';
+    let result='Address not found on the map';
     try{
-      const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-121.87,38.74,-121.02,38.01&q='+encodeURIComponent(q);
+      const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-121.87,39.33,-119.98,38.01&q='+encodeURIComponent(addr);
       const r=await fetch(u,{headers:{'Accept':'application/json'}});const j=await r.json();
-      if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='Address not found';info.append(b,'Check the spelling, or send it to me below.');return}
-      const lat=+j[0].lat,lng=+j[0].lon;if(pin)map.removeLayer(pin);pin=L.circleMarker([lat,lng],{radius:8,color:'#04314E',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(map);
-      map.setView([lat,lng],15);const l=find(lat,lng);show(l?l.feature:null,l);
-    }catch(err){info.textContent='Address search is unavailable right now. Send me the address below.'}
+      if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='Address not found';info.append(b,'I got your details and will check it myself and get back to you.')}
+      else{
+        const lat=+j[0].lat,lng=+j[0].lon;if(pin)map.removeLayer(pin);pin=L.circleMarker([lat,lng],{radius:8,color:'#04314E',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(map);
+        map.setView([lat,lng],15);const l=find(lat,lng);const f=l?l.feature:null;show(f,l);result=summary(f);
+      }
+    }catch(x){info.textContent='Address search is unavailable right now. I got your details and will check it myself.'}
+    document.getElementById('tres').value=result;
+    try{
+      await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    }catch(x){}
   });
-}
-</script>
-<script>
-{
-  const f=document.getElementById('chk'),a=document.getElementById('addr'),o=document.getElementById('out');
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const v=a.value.trim();
-    if(v.length<6){o.className='out on';o.textContent='Enter the full street address, city and ZIP.';return}
-    const body=encodeURIComponent('Hi Connor, can you check if this address qualifies for HomeStart? '+v);
-    o.className='out on';
-    o.innerHTML='';
-    const p=document.createElement('p');p.textContent='Text or email this address to Connor at (916) 846-5567 or connor@coasthomeloans.com:';
-    const b=document.createElement('b');b.textContent=v;
-    const l=document.createElement('p');l.style.marginTop='8px';
-    const t=document.createElement('a');t.href='sms:+19168465567?&body='+body;t.textContent='Text it';
-    const m=document.createElement('a');m.href='mailto:connor@coasthomeloans.com?subject=HomeStart%20address%20check&body='+body;m.textContent='Email it';
-    l.append(t,' · ',m);
-    o.append(p,b,l);
-  });
+
+  const dlg=document.getElementById('lvd');
+  document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}));
+  document.getElementById('lvx').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 }
 </script>
 </body></html>
