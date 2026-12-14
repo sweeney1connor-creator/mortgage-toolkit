@@ -413,12 +413,16 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     info.textContent='Looking up that address…';
     let result='Address not found on the map';
     try{
-      const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-122.66,39.33,-119.98,37.70&q='+encodeURIComponent(addr);
-      const r=await fetch(u,{headers:{'Accept':'application/json'}});const j=await r.json();
-      if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='Address not found';info.append(b,'I got your details and will check it myself and get back to you.')}
+      const geo=async t=>{const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-122.66,39.33,-119.98,37.70&q='+encodeURIComponent(t);const r=await fetch(u,{headers:{'Accept':'application/json'}});return r.json()};
+      const noUnit=addr.replace(/[,\s]*(?:\b(?:apt|apartment|unit|ste|suite|spc|space|bldg|lot)\b\.?|#)\s*#?\s*(?:\d[\w-]*|[a-z])(?=\s*,|\s*$)/ig,'').replace(/\s+,/g,',').trim();
+      let j=await geo(addr);
+      if(!j.length&&noUnit!==addr)j=await geo(noUnit);
+      if(!j.length){const parts=noUnit.split(',');if(parts.length>2)j=await geo(parts.slice(0,2).join(','))}
+      if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='I couldn\'t place that address on the map';const s=document.createElement('span');s.textContent='Try just the street number, street, city and ZIP. Either way, I got your details and will check this home myself and get back to you.';info.append(b,s)}
       else{
         const lat=+j[0].lat,lng=+j[0].lon;if(pin)map.removeLayer(pin);pin=L.circleMarker([lat,lng],{radius:8,color:'#04314E',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(map);
         map.setView([lat,lng],15);const l=find(lat,lng);const f=l?l.feature:null;show(f,l);result=summary(f);
+        if(j[0].class==='highway'){const n=document.createElement('div');n.style.cssText='margin-top:8px;font-size:13px';n.textContent='Note: I found the street but not that exact house number, so this result is for the middle of the street. I\'ll confirm the exact home for you.';info.append(n);result+=' (street-level match)'}
       }
     }catch(x){info.textContent='Address search is unavailable right now. I got your details and will check it myself.'}
     document.getElementById('tres').value=result;
