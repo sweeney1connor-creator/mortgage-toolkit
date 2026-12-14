@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rate Desk · Dec 14 · Connor Sweeney</title>
+<meta name="description" content="This week: check if your buyer's home qualifies for HomeStart, UWM's year-end pricing special, Auburn holiday events and this week's rates.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Rate Desk · Holiday edition, Dec 14">
+<meta property="og:description" content="Is your buyer's home on the nice list? Plus UWM's year-end special, Auburn holiday events and this week's rates.">
+<meta property="og:url" content="https://sweeneylending.com/ratedesk/">
+<meta property="og:image" content="https://sweeneylending.com/ratedesk/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sweeneylending.com/ratedesk/cover.jpg">
+
+<meta name="claude:search" content="A one-page weekly rate newsletter for real estate agents, styled like a newspaper broadsheet. It sets the national average 30-year mortgage rate beside a loan officer's own rate, charts the national rate over two weeks, explains the Fed's December hike, and features a no-mortgage-insurance, up to 100% financing program for Sacramento, Placer, Contra Costa and Napa counties with its income tiers, plus weekend events in Auburn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp weekly newspaper column, confident and a little playful, short.
+   IDEA: the weekly companion to the River City Rundown, a one-page broadsheet.
+   PICTURE: national average vs my rate in the ticker, then the national rate line drawn large.
+   COLOUR and TYPE: newsprint and black ink, Tower Bridge gold as the one accent, red for the peak. Instrument Serif + Newsreader + Inter labels.
+   LAYOUT: masthead, head-to-head ticker, market story over the chart, then the program feature and fine print. */
+:root{color-scheme:light dark;
+--paper:light-dark(#f3f4f1,#121417);--wash:light-dark(#e7e9e4,#1b1e22);--ink:light-dark(#15181c,#eceae4);
+--ink2:light-dark(#4b5159,#a2a7ad);--rule:light-dark(#c6c9c3,#343940);--gold:light-dark(#a57612,#d8a737);--hot:light-dark(#b3261e,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+.page{max-width:820px;margin:0 auto;padding:0 max(5vw,18px) 56px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+.lab{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--ink2)}
+.tbd{display:inline-block;border:1.5px dashed var(--gold);color:var(--gold);border-radius:4px;padding:0 6px}
+.mast{text-align:center;padding:18px 0 0}
+.mast .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.mast h1{font-size:clamp(46px,11vw,92px);letter-spacing:-.02em;padding:10px 0 2px}
+.mast h1 i{color:var(--gold)}
+.mast .tag{font-style:italic;color:var(--ink2);padding-bottom:12px;margin:0}
+.ticker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px double var(--ink);border-bottom:1px solid var(--ink)}
+.ticker div{padding:10px 10px;border-left:1px solid var(--rule)}
+.ticker div:first-child{border-left:0}
+.ticker b{display:block;font:400 30px/1.1 "Instrument Serif",serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ticker .apr{display:block;font:500 12px/1.4 Inter,sans-serif;color:var(--ink2)}
+.ticker .nat{display:block;font:600 12px/1.5 Inter,sans-serif;color:var(--ink2);border-top:1px dotted var(--rule);margin-top:6px;padding-top:4px;white-space:nowrap}
+.disc{font-size:13px;line-height:1.45;color:var(--ink2);margin:8px 0 0}
+@media(max-width:560px){.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}.ticker div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
+.ticker .mine b{color:var(--gold)}
+.lead{padding:26px 0 6px}
+.lead h2{font-size:clamp(36px,7.5vw,56px)}
+.deck{font-size:20px;color:var(--ink2);margin-top:10px}
+.fig{margin:18px 0 6px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--wash);color:var(--ink)}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font:600 12px Inter,sans-serif;fill:var(--ink2)}
+.fig .big{font:400 24px "Instrument Serif",serif;fill:var(--hot)}
+.fig .lo{font:400 22px "Instrument Serif",serif;fill:var(--ink)}
+.cap{font-style:italic;color:var(--ink2);font-size:15px}
+section{border-top:1px solid var(--rule);padding:20px 0 6px}
+section h3{font-size:30px;margin-bottom:10px}
+.kicker{display:block;margin-bottom:8px;color:var(--gold)}
+.lab.kicker{font-size:21px;line-height:1.25}
+.play{background:var(--wash);border-top:3px double var(--ink);padding:22px 20px 10px;margin-top:8px}
+.play h3{font-size:clamp(30px,6vw,44px);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 18px}
+.stats div{border-left:3px solid var(--gold);padding-left:12px}
+.stats b{display:block;font:400 clamp(34px,7vw,46px)/1 "Instrument Serif",serif;white-space:nowrap}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 10px}
+.cmp div{border-left:3px solid var(--rule);padding-left:12px}
+.cmp div.win{border-color:var(--gold)}
+.cmp b{display:block;font:400 34px/1.1 "Instrument Serif",serif;white-space:nowrap}
+@media(max-width:480px){.cmp{grid-template-columns:minmax(0,1fr)}}
+h4{font:600 15px Inter,sans-serif;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 8px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 12px Inter,sans-serif;color:var(--ink2)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.progs{list-style:none;margin:0;padding:0}
+.progs li{padding:10px 0;border-bottom:1px dotted var(--rule)}
+.progs li:last-child{border-bottom:0}
+.brk{text-align:center;color:#c8102e;letter-spacing:.8em;font-size:15px;margin:22px 0 6px}
+.uwm{border:2px solid var(--ink);border-left:8px solid #1F7A4D;padding:16px 18px 6px;margin-top:18px;background:var(--wash)}
+.uwm h3{margin:4px 0 6px}
+.progs strong{font:600 15px Inter,sans-serif;display:block;margin-bottom:2px}
+.cta{text-align:center;padding:26px 0 10px;border-top:3px double var(--ink);margin-top:14px}
+.cta h3{font-size:34px;margin-bottom:8px}
+.sig{font:600 14px/1.7 Inter,sans-serif;color:var(--ink2)}
+.fine{font-size:13px;color:var(--ink2);margin-top:18px;text-align:left}
+@media(prefers-reduced-motion:no-preference){.fig polyline{stroke-dasharray:1600;stroke-dashoffset:1600;animation:d 1.6s ease-out .2s forwards}@keyframes d{to{stroke-dashoffset:0}}}
+.lights{height:22px;margin:6px 0 0;background:radial-gradient(circle at 50% 70%,#b3261e 0 4px,transparent 5px) 0 0/48px 22px repeat-x,radial-gradient(circle at 50% 70%,#d8a737 0 4px,transparent 5px) 16px 0/48px 22px repeat-x,radial-gradient(circle at 50% 70%,#2e8b62 0 4px,transparent 5px) 32px 0/48px 22px repeat-x}
+.go{font:600 16px Inter,sans-serif}
+.garland{display:block;width:100%;height:auto;margin:4px 0}
+.lab.kicker{color:#b3261e}
+.play{background:linear-gradient(var(--wash),var(--wash)) padding-box,repeating-linear-gradient(-45deg,#c8102e 0 12px,#fff 12px 24px) border-box;border:4px solid transparent;border-top:4px solid transparent}
+.mapcard{display:block;position:relative;margin:14px 0 18px;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;border:3px solid #d8a737;box-shadow:0 10px 30px rgba(200,16,46,.25);transition:transform .2s,box-shadow .2s}
+.mapcard:hover,.mapcard:focus-visible{transform:translateY(-3px) scale(1.01);box-shadow:0 16px 40px rgba(200,16,46,.4)}
+.mapcard svg.mm{display:block;width:100%;height:auto}
+.mapcard .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:18px;background:linear-gradient(180deg,rgba(4,49,78,0) 35%,rgba(4,49,78,.92))}
+.mapcard .ov b{font:400 clamp(24px,5vw,34px)/1.05 "Instrument Serif",serif}
+.mapcard .ov span.t{font:500 14px Inter,sans-serif;opacity:.9}
+.mapcard .btn{align-self:flex-start;background:#c8102e;color:#fff;font:600 16px Inter,sans-serif;padding:12px 18px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 0 rgba(216,167,55,.8)}
+@media(prefers-reduced-motion:no-preference){.mapcard .btn{animation:glow 2s ease-out infinite}@keyframes glow{to{box-shadow:0 0 0 14px rgba(216,167,55,0)}}}
+.mapcard .pin{position:absolute;left:31%;top:38%;font-size:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.mapcard .flake{position:absolute;color:#fff;opacity:.85;font-size:18px}
+.mast h1 .tree{font-size:.55em;vertical-align:.35em}
+
+/* COVER: the first screen, made to be tapped */
+.cover{position:relative;min-height:100svh;background:radial-gradient(120% 80% at 50% 0%,#1c3d63 0%,#0F243E 55%,#081627 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px 34px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.cover .snow{position:absolute;inset:0;pointer-events:none}
+.cover .snow i{position:absolute;top:-20px;color:#fff;opacity:.7;font-style:normal;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.cover .snow i{animation:fall linear infinite}@keyframes fall{to{transform:translateY(105svh) rotate(200deg)}}}
+.cover .logo{height:38px;width:auto;position:relative}
+.cover .ed{margin-top:18px;font:600 13px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffb38f;position:relative}
+.cover h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(58px,17vw,104px);line-height:.95;margin:10px 0 6px;position:relative;color:#fff}
+.cover h1 i{color:#FF4A00}
+.cover .hook{font-family:"Newsreader",Georgia,serif;font-size:clamp(20px,5.4vw,26px);line-height:1.3;max-width:520px;margin:6px auto 0;position:relative}
+.cover ul{list-style:none;padding:0;margin:22px auto 0;max-width:440px;width:100%;text-align:left;position:relative}
+.cover li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 14px;margin:0 0 9px;font:500 15.5px/1.3 Inter,sans-serif}
+.cover li b{display:inline-flex;justify-content:center;align-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#c8102e;font-size:17px}
+.cover li:nth-child(2) b{background:#1F7A4D}.cover li:nth-child(3) b{background:#259ED7}.cover li:nth-child(4) b{background:#FF4A00}
+.cover .open{position:relative;display:inline-block;margin-top:16px;background:#FF4A00;color:#fff;text-decoration:none;font:700 18px/1 Inter,sans-serif;padding:17px 30px;border-radius:999px;box-shadow:0 0 0 0 rgba(255,74,0,.7)}
+@media(prefers-reduced-motion:no-preference){.cover .open{animation:pulse 2s ease-out infinite}@keyframes pulse{to{box-shadow:0 0 0 18px rgba(255,74,0,0)}}}
+.cover .by{position:relative;display:flex;align-items:center;gap:12px;margin-top:22px;font:500 14px/1.35 Inter,sans-serif;color:#cfe3f2;text-align:left}
+.cover .by img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #c8102e}
+.cover .by b{color:#fff;display:block;font-size:15px}
+.cover .nmls{position:relative;margin-top:14px;font:500 11.5px/1.3 Inter,sans-serif;color:#8fa8bf}
+</style>
+</head>
+<body>
+<section class="cover" aria-label="Cover">
+  <div class="snow" aria-hidden="true"><i style="left:5%;animation-duration:11s;animation-delay:-2s;font-size:12px">❄</i><i style="left:14%;animation-duration:14s;animation-delay:-8s;font-size:16px">❄</i><i style="left:23%;animation-duration:9s;animation-delay:-4s;font-size:11px">❄</i><i style="left:33%;animation-duration:13s;animation-delay:-1s;font-size:14px">❄</i><i style="left:44%;animation-duration:12s;animation-delay:-9s;font-size:10px">❄</i><i style="left:53%;animation-duration:15s;animation-delay:-3s;font-size:17px">❄</i><i style="left:62%;animation-duration:10s;animation-delay:-6s;font-size:12px">❄</i><i style="left:71%;animation-duration:13s;animation-delay:-11s;font-size:15px">❄</i><i style="left:80%;animation-duration:11s;animation-delay:-7s;font-size:11px">❄</i><i style="left:90%;animation-duration:14s;animation-delay:-2s;font-size:16px">❄</i><i style="left:96%;animation-duration:12s;animation-delay:-10s;font-size:12px">❄</i><i style="left:38%;animation-duration:16s;animation-delay:-12s;font-size:13px">❄</i></div>
+  <img class="logo" src="logo.png" alt="Coast Home Loans">
+  <div class="ed">Holiday edition · Dec 14</div>
+  <h1>The Rate <i>Desk</i></h1>
+  <p class="hook">Is your buyer's home on the nice list? Check any address in seconds.</p>
+  <ul>
+    <li><b aria-hidden="true">📍</b>HomeStart map: who qualifies, by address</li>
+    <li><b aria-hidden="true">💸</b>UWM's year-end pricing special, through 12/31</li>
+    <li><b aria-hidden="true">🎄</b>Holiday activities in Old Town Auburn</li>
+    <li><b aria-hidden="true">📈</b>The Fed raised rates. Mortgage rates went down.</li>
+  </ul>
+  <a class="open" href="#issue">Open this week's issue ↓</a>
+  <div class="by"><img src="connor.jpg" alt=""><div><b>Connor Sweeney</b>Coast Home Loans · (916) 846-5567</div></div>
+  <div class="nmls">NMLS #2875791 · DRE #02222797 · Equal Housing Opportunity</div>
+</section>
+<div class="page" id="issue">
+<header class="mast">
+  <div class="top lab"><span>Week of December 14, 2026</span><span>Greater Sacramento</span></div>
+  <h1>The Rate <i>Desk</i> <span class="tree" aria-hidden="true">🎄</span></h1>
+  <p class="tag">❄ Holiday edition · weekly notes for Sacramento agents, from Connor Sweeney ❄</p>
+</header>
+<svg class="garland" viewBox="0 0 820 30" aria-hidden="true"><path d="M0 8 Q20 22 40 14 T80 14 T120 14 T160 14 T200 14 T240 14 T280 14 T320 14 T360 14 T400 14 T440 14 T480 14 T520 14 T560 14 T600 14 T640 14 T680 14 T720 14 T760 14 T800 14 T820 8" fill="none" stroke="#2e5d3f" stroke-width="2"/><circle cx="20" cy="14" r="5" fill="#c8102e"/><circle cx="60" cy="20" r="5" fill="#d8a737"/><circle cx="100" cy="14" r="5" fill="#1f7a4d"/><circle cx="140" cy="20" r="5" fill="#259ed7"/><circle cx="180" cy="14" r="5" fill="#c8102e"/><circle cx="220" cy="20" r="5" fill="#d8a737"/><circle cx="260" cy="14" r="5" fill="#1f7a4d"/><circle cx="300" cy="20" r="5" fill="#259ed7"/><circle cx="340" cy="14" r="5" fill="#c8102e"/><circle cx="380" cy="20" r="5" fill="#d8a737"/><circle cx="420" cy="14" r="5" fill="#1f7a4d"/><circle cx="460" cy="20" r="5" fill="#259ed7"/><circle cx="500" cy="14" r="5" fill="#c8102e"/><circle cx="540" cy="20" r="5" fill="#d8a737"/><circle cx="580" cy="14" r="5" fill="#1f7a4d"/><circle cx="620" cy="20" r="5" fill="#259ed7"/><circle cx="660" cy="14" r="5" fill="#c8102e"/><circle cx="700" cy="20" r="5" fill="#d8a737"/><circle cx="740" cy="14" r="5" fill="#1f7a4d"/><circle cx="780" cy="20" r="5" fill="#259ed7"/></svg>
+<div class="play">
+  <span class="lab kicker">🎁 Program of the week</span>
+  <h3>The HomeStart map: check your buyer's address twice</h3>
+  <p>HomeStart is my name for First Citizens Bank's Community Opportunity loan, for homes in Sacramento, Placer, Contra Costa and Napa counties. Type any address into my map and it tells you whether the home qualifies, which buyers fit and the income limit for each. Placer, Contra Costa and Napa counties are new on the map this week.</p>
+  <a class="mapcard" href="https://sweeneylending.com/homestart"><svg class="mm" viewBox="0 0 640 400" role="img" aria-label="Map of Sacramento and Placer counties with qualifying neighborhoods in orange"><rect width="640" height="400" fill="#062a44"/><path d="M301 235L311 220L314 230L303 244L301 235ZM156 128L156 110L174 110L170 127L156 128ZM298 153L313 153L313 170L298 171L298 153ZM342 134L359 134L359 152L342 152L342 134ZM226 218L244 218L244 236L226 236L226 218ZM136 257L146 268L136 257ZM377 135L377 117L399 117L404 127L377 135ZM131 108L156 110L156 128L165 128L165 146L137 145L131 108ZM166 398L183 404L180 413L167 416L166 398ZM69 232L92 204L92 218L69 232ZM178 489L193 483L194 500L180 501L178 489ZM129 456L163 456L148 470L129 456ZM193 483L193 464L207 472L211 482L193 483ZM193 483L230 482L250 509L193 509L193 483ZM175 286L190 291L194 298L184 298L175 286ZM226 236L244 236L244 254L234 259L226 262L226 236ZM297 100L315 100L315 115L297 124L297 100ZM332 152L359 152L359 166L332 166L332 152ZM214 446L237 447L237 464L221 464L214 446ZM237 464L255 464L255 497L246 504L237 493L237 464ZM128 280L131 270L144 275L141 284L128 280ZM126 289L128 280L138 292L126 289ZM102 325L109 305L121 310L116 328L102 325ZM313 166L332 166L335 189L320 205L313 166ZM359 88L376 88L377 135L363 134L359 88ZM118 251L127 245L118 251ZM208 429L237 429L237 447L214 446L208 429ZM279 185L279 171L293 171L294 181L279 185ZM445 146L461 137L462 152L445 146ZM479 163L499 164L511 172L487 177L479 163ZM83 152L108 151L108 162L83 152ZM244 76L261 77L261 86L250 84L244 76ZM458 174L462 152L476 165L487 177L458 174ZM177 469L193 464L193 483L181 483L177 469ZM161 495L178 492L180 501L161 495ZM148 276L175 286L175 296L159 296L148 276ZM120 266L127 261L120 266ZM146 206L156 201L156 215L147 217L146 206ZM251 104L272 104L258 114L251 104ZM207 287L230 281L237 300L207 287ZM237 295L250 295L252 305L238 306L237 295ZM271 272L289 262L283 275L271 272ZM150 90L209 91L209 111L159 110L150 90ZM144 275L149 261L163 266L158 280L144 275ZM116 273L131 270L128 280L116 273ZM204 458L214 446L221 464L204 458ZM61 362L81 361L68 374L61 362ZM193 447L204 449L204 458L193 464L193 447ZM255 447L273 447L273 464L255 464L255 447ZM333 104L359 88L359 108L333 104ZM156 180L156 163L165 163L165 180L156 180ZM313 135L320 135L320 153L313 153L313 135ZM99 333L116 328L109 350L99 333ZM226 204L226 195L244 196L244 205L226 204ZM336 208L345 191L360 203L377 193L395 181L404 182L400 188L339 221L336 208ZM244 218L244 196L262 196L262 209L244 218ZM161 374L172 379L162 384L161 374ZM237 395L254 405L237 411L237 395ZM293 171L313 170L314 186L297 186L293 171ZM158 465L171 465L171 479L160 485L158 465ZM130 255L139 249L130 255ZM239 257L244 236L262 236L256 245L261 256L244 268L239 257ZM126 289L138 292L130 305L126 289ZM193 447L193 429L208 429L214 446L193 447ZM359 134L377 135L377 152L359 152L359 134ZM108 126L121 126L121 144L108 144L108 126ZM227 271L254 267L259 277L250 278L227 271ZM270 78L293 80L278 98L270 78ZM205 464L221 464L230 482L210 478L205 464ZM210 408L229 411L234 429L218 429L217 419L210 408ZM395 181L407 174L411 149L426 155L443 179L395 181ZM125 65L213 73L207 91L150 90L159 110L131 108L125 65ZM278 223L279 199L303 199L297 221L278 223ZM376 88L412 91L408 125L377 117L376 88ZM296 135L313 135L313 153L297 153L296 135ZM302 135L305 124L315 115L315 135L302 135ZM237 375L272 375L272 397L250 396L237 395L237 375ZM221 464L237 464L237 493L221 464ZM270 609L286 609L297 661L270 662L270 609ZM109 358L116 327L131 327L131 358L109 358ZM315 115L333 104L333 121L322 121L315 115ZM387 152L410 133L408 169L387 152ZM149 261L167 253L162 266L149 261ZM167 425L187 425L193 438L166 434L167 425ZM401 131L408 109L427 114L424 130L401 131ZM443 98L464 102L479 87L492 121L460 137L455 109L443 98ZM221 384L237 384L237 411L229 411L221 384ZM237 447L237 411L255 411L255 447L237 447ZM85 332L94 325L99 359L87 357L85 332ZM188 269L196 262L201 279L188 269ZM117 197L130 197L121 203L117 197ZM109 222L133 222L130 197L138 194L137 235L109 222ZM183 404L199 404L208 429L188 428L183 404ZM52 179L89 178L97 197L59 193L52 179ZM461 137L484 125L481 138L466 146L461 137ZM-14 121L14 86L16 64L94 64L125 65L134 126L76 126L76 148L-6 141L-14 121ZM431 160L459 158L460 179L511 172L512 196L448 213L449 190L431 160ZM307 250L335 224L334 250L307 262L307 250ZM326 454L358 444L395 401L448 429L450 471L466 470L489 446L562 470L566 492L543 494L490 535L460 536L358 603L359 488L326 454ZM360 322L378 322L378 280L413 281L413 311L379 351L361 346L360 322ZM127 443L143 441L139 451L129 456L127 443ZM335 224L427 178L449 190L448 213L434 220L422 227L413 281L360 280L340 254L335 224ZM160 485L180 483L175 493L161 495L160 485ZM138 450L146 442L157 456L138 450ZM83 370L98 366L83 370ZM317 305L337 280L353 280L352 270L360 282L360 322L317 305ZM137 235L154 223L171 223L163 235L150 244L137 235ZM234 288L247 286L242 295L234 288ZM250 266L274 259L264 276L250 266ZM262 218L278 219L276 234L262 236L262 218ZM244 236L244 218L262 218L262 234L244 236ZM256 245L268 237L280 247L277 256L262 258L256 245ZM359 152L377 152L377 186L364 191L359 152ZM279 199L279 185L314 193L279 199ZM335 189L377 186L367 200L335 189ZM265 524L306 494L313 471L325 455L358 485L358 603L294 609L265 524ZM377 152L394 153L398 163L407 174L377 186L377 152ZM280 147L297 147L286 153L280 147ZM377 152L377 135L406 135L399 143L377 152ZM209 262L209 244L226 245L226 262L209 262ZM113 284L128 280L125 290L113 284ZM119 318L130 305L133 318L119 318ZM85 318L103 302L109 305L102 318L102 327L85 318ZM207 91L217 73L218 94L227 103L209 103L207 91ZM162 248L191 253L180 271L162 248ZM162 266L167 253L177 259L180 271L162 266ZM136 257L151 253L149 261L136 257ZM342 118L354 123L354 134L342 134L342 118ZM163 465L164 447L181 453L181 465L163 465ZM174 450L193 447L193 464L180 460L174 450ZM407 91L452 94L435 103L432 124L422 124L427 112L407 109L407 91ZM270 125L268 109L281 102L282 115L270 125ZM76 378L98 373L91 382L76 378ZM226 182L241 165L269 163L266 170L226 182ZM54 188L98 200L69 232L54 188ZM108 144L121 144L121 126L134 126L139 163L108 162L108 144ZM484 125L492 121L507 162L490 157L484 125ZM313 261L339 243L353 280L344 270L317 271L313 261ZM433 108L443 99L455 112L437 130L433 108ZM201 287L227 271L230 281L201 287ZM225 78L244 76L242 92L225 78ZM271 147L271 129L282 116L288 124L297 124L271 147ZM462 152L488 136L490 159L476 165L462 152ZM255 464L273 464L273 476L255 497L255 464ZM305 641L358 603L358 665L345 659L317 664L305 641ZM130 465L153 466L161 501L137 506L130 465ZM255 411L281 411L281 446L255 447L255 411ZM127 261L136 257L127 261ZM77 162L89 178L77 178L77 162ZM41 162L77 162L77 179L67 179L52 179L41 162ZM76 126L85 126L91 144L83 152L76 126ZM308 609L352 608L338 617L317 632L308 609ZM246 504L273 476L281 411L328 411L347 387L374 408L391 408L358 444L335 455L325 455L306 494L287 501L280 518L264 527L246 504ZM229 411L237 411L237 429L229 411ZM72 373L93 365L72 373ZM244 82L261 86L262 101L254 104L244 82ZM260 92L261 77L270 78L278 98L262 104L260 92ZM217 73L225 80L218 91L217 73ZM272 389L300 399L319 379L343 371L347 387L328 411L273 411L272 389ZM259 277L271 272L272 294L264 297L259 277ZM333 83L359 87L333 104L333 83ZM358 603L460 536L490 535L543 494L566 492L566 597L547 609L529 599L503 619L470 625L427 653L358 665L358 603ZM332 176L332 166L359 166L360 190L347 183L335 189L332 176ZM420 146L431 140L451 147L446 153L429 159L420 146ZM315 82L333 83L333 99L315 99L315 82ZM237 447L255 447L255 464L237 464L237 447ZM71 334L85 332L90 349L81 355L71 334ZM443 155L453 146L462 152L443 155ZM164 447L166 434L182 436L187 447L164 447ZM286 294L299 263L334 270L350 280L337 280L313 309L288 305L286 294ZM495 333L550 304L566 343L566 376L516 371L495 356L495 333ZM200 406L215 417L218 429L208 429L200 406ZM360 294L378 291L378 322L360 322L360 294ZM85 126L108 126L108 136L96 138L85 126ZM72 356L93 363L72 356ZM83 162L108 162L103 174L89 178L83 162ZM163 305L184 305L184 313L163 305ZM89 178L108 173L107 192L97 197L89 178ZM120 404L162 396L167 412L163 456L157 456L146 442L127 443L120 404ZM282 115L299 99L292 122L284 126L282 115ZM286 134L304 120L305 131L286 134ZM342 108L363 108L363 134L350 124L342 108ZM196 262L239 257L244 268L227 271L201 279L196 262ZM360 280L378 280L378 291L366 294L360 280ZM91 225L98 200L110 230L91 225ZM63 352L74 341L81 355L64 360L63 352ZM98 351L99 343L109 350L111 383L98 351ZM2 141L71 145L83 162L41 162L42 171L25 177L-6 141L2 141ZM159 296L194 298L163 305L159 296ZM279 171L279 156L288 153L298 153L298 171L279 171ZM294 609L308 609L317 632L305 641L294 609ZM168 279L171 268L181 277L190 291L168 279ZM343 319L360 322L361 346L379 351L413 311L422 227L517 191L553 303L502 324L495 356L519 373L566 376L566 478L558 469L495 445L466 470L450 471L448 429L437 420L405 402L374 408L343 387L343 319ZM85 136L96 135L98 149L85 136ZM58 353L65 336L74 341L67 346L64 360L58 353ZM201 322L239 322L238 306L343 341L343 371L322 377L308 389L308 375L237 375L237 358L202 358L201 322ZM239 180L262 175L262 196L240 196L239 180ZM410 139L432 124L440 138L431 140L413 149L410 139ZM436 131L456 116L460 137L445 146L436 131ZM318 205L335 189L336 208L318 205ZM171 479L171 465L178 468L181 483L171 479ZM271 256L280 248L278 230L290 233L288 254L271 264L271 256ZM242 293L251 285L263 293L242 293ZM320 135L333 135L332 147L320 153L320 135ZM68 374L104 376L111 394L68 374ZM96 138L108 136L108 151L98 149L96 138ZM272 375L308 375L308 389L294 398L278 397L272 375ZM214 406L221 384L229 411L214 406ZM262 200L262 183L279 183L279 201L262 200ZM105 304L113 284L126 289L130 305L105 304ZM137 506L250 509L264 527L231 590L228 622L208 654L164 653L137 506ZM113 264L118 251L130 255L126 262L113 264ZM158 280L163 266L169 275L158 280ZM313 153L332 152L332 166L313 166L313 153Z" fill="#0d3a5c" stroke="#1E5A80" stroke-width=".6"/><path d="M1541 -603L1541 -646L931 -645L921 -636L887 -631L852 -612L779 -545L734 -518L718 -480L683 -471L680 -459L664 -456L625 -416L612 -394L603 -395L603 -364L596 -357L600 -352L590 -342L584 -323L563 -305L553 -276L527 -265L507 -277L493 -274L460 -305L413 -274L402 -280L381 -273L370 -289L362 -285L354 -294L315 -304L300 -324L254 -297L243 -298L196 -257L196 -169L144 -168L143 45L130 45L130 66L464 94L465 70L480 39L479 24L495 0L495 -33L511 -34L509 -55L536 -72L533 -88L541 -98L533 -115L550 -125L541 -135L554 -156L592 -159L600 -170L633 -184L651 -180L649 -211L653 -215L686 -202L699 -210L726 -200L734 -209L730 -219L736 -230L751 -225L756 -247L774 -260L786 -254L814 -270L819 -261L818 -267L834 -272L833 -263L851 -264L874 -236L893 -246L894 -219L905 -208L934 -191L946 -193L964 -189L969 -179L980 -181L994 -157L1008 -153L1026 -162L1027 -170L1058 -175L1077 -190L1083 -209L1098 -217L1108 -240L1116 -244L1122 -281L1132 -294L1318 -288L1318 -297L1372 -297L1372 -306L1390 -306L1390 -315L1401 -315L1401 -333L1410 -333L1410 -341L1545 -342L1541 -603Z" fill="#0d3a5c" stroke="#A8BCCB" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M227 275L248 275L249 278L230 281L227 275ZM226 218L226 204L244 205L244 218L226 218ZM148 305L148 295L159 296L163 305L148 305ZM213 358L237 358L237 375L218 375L213 358ZM291 225L303 213L300 207L303 199L317 195L315 202L321 212L301 235L291 225ZM131 327L135 327L143 358L131 358L131 327ZM147 376L159 375L162 384L149 384L147 376ZM245 115L245 103L259 111L256 117L245 115ZM196 201L200 198L200 208L209 209L209 218L196 217L196 201ZM194 358L202 358L202 375L197 375L197 370L194 358ZM227 103L245 103L245 115L233 113L227 114L227 103ZM271 277L288 275L289 291L286 294L286 302L290 306L343 319L343 341L272 318L271 277ZM288 227L291 225L301 235L303 244L293 250L291 243L288 227ZM333 108L342 108L342 134L333 135L333 108ZM281 100L296 99L282 115L282 110L281 100ZM209 236L226 236L226 245L209 244L209 236ZM202 358L213 358L218 375L202 375L202 358ZM299 653L311 652L317 664L314 671L305 675L299 653ZM218 375L237 375L237 384L221 384L218 375ZM125 268L127 261L134 264L131 270L125 268ZM265 168L271 156L279 156L279 171L265 172L265 168ZM143 358L154 358L154 375L147 376L143 358ZM94 342L94 325L102 327L98 349L94 342ZM165 393L180 397L183 404L166 398L165 393ZM215 120L245 115L244 122L235 132L226 134L227 129L215 129L215 120ZM104 261L107 254L116 257L113 264L104 261ZM315 119L333 121L333 135L315 135L315 119ZM185 438L193 438L193 447L187 447L185 438ZM262 183L265 172L276 172L279 171L279 183L262 183ZM175 385L184 385L184 395L180 397L175 385ZM156 314L157 305L163 305L169 322L156 322L156 314ZM103 197L114 189L116 193L117 197L103 197ZM113 376L133 376L133 381L121 384L115 384L113 376ZM244 92L256 101L254 104L245 103L244 92ZM192 384L219 384L219 395L196 396L192 384ZM286 609L294 609L311 652L299 653L286 609ZM153 340L176 340L175 349L161 352L153 340ZM97 197L109 197L111 215L117 215L117 221L107 223L97 197ZM254 397L272 397L273 411L255 411L254 397ZM156 201L165 200L165 207L156 210L156 201ZM165 180L165 163L182 164L182 178L165 180ZM271 264L296 248L298 272L289 278L289 262L271 272L271 264ZM311 220L324 210L336 208L335 212L317 225L311 220ZM296 248L316 235L318 242L298 257L296 248ZM202 375L218 375L221 384L202 384L202 375ZM176 340L201 340L202 348L188 350L180 352L176 340ZM248 156L271 129L274 131L271 135L270 156L248 156ZM165 230L176 217L196 217L196 235L191 235L177 226L165 230ZM97 269L116 276L105 304L103 302L104 296L95 272L97 269ZM130 305L138 303L142 323L134 323L130 305ZM180 352L194 349L202 348L202 358L182 358L180 352ZM109 197L117 197L117 215L111 215L109 197ZM196 396L215 395L215 407L214 411L200 406L196 396ZM133 358L143 358L147 376L133 376L133 358ZM117 205L130 203L130 212L131 216L117 215L117 205ZM110 376L113 376L115 384L127 381L133 381L133 376L147 376L149 384L112 393L110 376ZM117 215L131 216L133 222L117 221L117 215ZM156 201L156 180L165 180L165 200L156 201ZM139 163L156 163L156 180L145 179L142 180L139 163ZM165 133L173 124L174 110L209 111L209 120L204 120L207 129L207 142L193 140L193 146L165 146L165 133ZM209 218L209 209L226 209L226 218L209 218ZM292 86L297 80L312 82L298 96L300 88L292 86ZM271 155L271 147L280 143L279 156L271 155ZM117 392L134 386L162 384L166 398L162 396L149 402L121 406L117 392ZM279 141L286 134L296 135L297 144L297 147L280 147L279 141ZM138 283L148 295L148 303L138 303L138 283ZM166 314L184 313L184 322L169 322L166 314ZM116 327L119 318L133 318L135 327L116 327ZM252 142L261 121L271 129L255 147L252 142ZM-232 882L-212 871L-199 884L-174 892L-118 858L-104 864L-90 862L-84 853L-83 828L-69 802L-63 770L-45 748L-16 754L3 765L22 760L34 767L26 775L31 785L23 780L18 785L21 793L31 806L42 806L34 818L35 826L52 836L53 844L37 850L14 843L-7 845L-12 857L-17 860L-40 848L-51 851L-59 865L-59 890L-76 910L-113 932L-150 942L-185 940L-203 927L-217 892L-232 882ZM167 416L180 413L186 416L187 425L170 422L167 416ZM131 270L134 264L146 268L144 275L131 270ZM141 284L144 275L156 288L159 296L148 295L141 284ZM97 269L106 261L120 266L116 276L97 269ZM218 91L230 86L244 92L245 103L232 103L236 94L224 92L222 96L218 91ZM170 376L181 375L188 384L175 385L170 376ZM114 189L136 181L138 194L117 197L114 189ZM136 163L139 163L147 215L142 232L138 225L136 163ZM248 156L271 156L266 163L241 165L248 156ZM296 99L312 82L315 82L315 100L296 99ZM272 104L293 80L297 80L292 86L301 92L293 99L272 104ZM184 313L200 314L201 322L184 322L184 313ZM259 119L268 109L270 125L259 119ZM181 190L182 164L189 164L188 168L193 173L200 173L200 182L205 183L199 191L181 190ZM314 228L336 208L339 221L316 235L314 228ZM244 132L245 115L259 119L246 135L244 132ZM250 295L272 299L272 318L251 310L250 295ZM167 214L178 201L181 190L199 191L176 217L167 214ZM182 358L194 358L197 370L197 375L189 375L182 358ZM154 358L166 358L181 375L167 378L163 375L159 375L154 358ZM173 651L208 654L221 634L220 629L228 622L227 595L243 564L255 552L264 527L294 609L270 609L270 662L297 661L301 660L305 675L301 678L289 677L264 686L221 680L212 687L191 675L184 665L186 658L182 653L173 651ZM315 99L333 99L333 104L315 115L315 99ZM223 93L236 94L232 103L227 103L223 93ZM137 145L196 146L196 159L189 160L189 164L139 163L137 145ZM332 147L333 135L342 134L342 152L332 152L332 147ZM-45 748L-41 742L-11 727L4 725L8 720L17 692L19 649L15 634L18 623L14 615L14 603L34 559L43 565L58 546L79 539L94 524L91 501L101 490L102 475L83 437L111 427L114 414L111 393L117 392L121 408L156 626L164 653L142 647L134 655L135 664L127 671L123 686L109 690L110 705L105 715L96 716L87 726L91 754L80 771L80 779L58 789L60 798L42 806L31 806L18 788L23 780L31 785L26 775L34 767L22 760L3 765L-16 754L-45 748ZM109 358L123 358L121 376L110 376L109 358ZM215 129L227 129L226 134L232 134L245 122L245 137L226 140L218 138L215 129ZM226 185L239 180L241 191L240 196L226 195L226 185ZM189 291L216 283L207 287L212 293L238 306L239 322L201 322L198 305L189 291ZM246 135L259 119L261 121L257 133L252 142L246 135ZM138 303L148 303L148 322L142 323L138 303ZM286 248L287 239L292 238L291 243L293 250L288 254L286 248ZM169 322L184 322L184 340L176 340L169 322ZM162 242L165 230L177 226L191 235L191 244L196 244L196 262L188 269L191 253L172 252L162 242ZM162 212L165 190L181 190L174 207L167 214L162 212ZM209 218L226 218L226 236L209 236L209 218ZM122 373L123 358L133 358L133 363L133 376L121 376L122 373ZM497 -119L524 -141L538 -137L538 -156L532 -156L537 -165L525 -155L518 -156L497 -119ZM505 -123L512 -113L529 -130L529 -141L524 -141L505 -123ZM332 66L337 69L343 64L347 69L350 69L351 54L334 54L332 66ZM295 80L300 80L306 67L316 67L321 52L325 47L320 47L295 80ZM296 40L297 45L318 45L311 33L296 36L296 40ZM322 -26L332 -20L346 -32L332 -25L322 -26ZM292 -117L311 -115L311 -130L310 -133L293 -133L292 -117ZM308 -106L320 -94L321 -81L330 -83L331 -103L330 -110L320 -118L324 -124L317 -116L311 -115L308 -106Z" fill="#FF8A55" stroke="#062a44" stroke-width=".4"/><path d="M230 281L249 278L234 288L230 281ZM165 190L165 180L182 178L181 190L165 190ZM184 305L198 305L200 314L184 313L184 305ZM209 209L209 194L226 185L226 209L209 209ZM196 235L196 217L209 218L209 236L196 235ZM236 147L246 135L250 139L253 147L236 147ZM162 349L175 349L177 344L182 358L166 358L162 349ZM184 322L201 322L201 333L184 333L184 322ZM196 244L200 244L200 253L196 253L196 244ZM138 340L153 340L166 358L143 358L138 340ZM154 375L156 363L159 375L154 375ZM162 384L175 385L180 397L176 396L165 393L162 384ZM262 218L262 200L279 201L278 219L262 218ZM157 322L169 322L172 329L157 329L157 322ZM184 333L201 333L201 340L184 340L184 333ZM191 235L209 236L209 244L191 244L191 235ZM157 340L157 329L172 329L176 340L157 340ZM109 247L118 251L116 257L107 254L109 247ZM227 157L236 147L255 147L248 156L227 157ZM296 258L307 250L307 266L299 263L298 272L296 258ZM148 305L157 305L156 314L156 322L148 322L148 305ZM176 217L191 200L196 201L196 217L176 217ZM106 235L114 228L128 228L147 244L162 242L165 246L163 251L154 253L125 245L116 252L109 247L106 235ZM189 166L189 160L196 159L193 140L207 142L204 120L215 120L213 131L218 134L226 140L245 137L227 158L225 174L200 182L200 173L193 173L189 166ZM134 323L148 322L148 332L148 340L138 340L134 323ZM143 230L147 217L176 217L171 223L154 223L143 230ZM142 180L156 180L154 201L146 206L142 180ZM166 358L182 358L189 375L202 375L202 384L188 384L166 358ZM200 244L209 244L209 253L200 253L200 244ZM102 197L108 190L108 162L137 161L138 170L136 181L102 197ZM180 397L184 395L184 385L192 384L199 404L183 404L180 397ZM92 358L99 359L104 376L99 377L98 366L92 358ZM200 208L200 198L209 194L209 209L200 208ZM209 120L209 103L227 103L227 114L233 113L237 116L229 120L209 120ZM124 253L127 245L132 247L130 255L124 253ZM253 209L262 209L262 218L253 218L253 209ZM148 330L148 322L157 322L157 340L148 340L148 330ZM196 262L196 253L209 253L209 262L196 262ZM180 271L188 269L196 280L201 279L201 287L189 291L180 271ZM155 217L156 210L161 212L168 217L155 217ZM191 200L212 175L225 174L227 158L248 156L226 185L191 200ZM1517 -550L1542 -530L1541 -604L1537 -602L1532 -608L1528 -606L1530 -603L1532 -585L1539 -585L1534 -569L1518 -561L1517 -550Z" fill="#FF4300" stroke="#062a44" stroke-width=".4"/></svg>
+    <span class="flake" style="left:6%;top:8%">❄</span><span class="flake" style="left:78%;top:12%">❄</span><span class="flake" style="left:88%;top:40%">❅</span><span class="flake" style="left:58%;top:6%">❆</span>
+    <span class="pin" aria-hidden="true">📍</span>
+    <span class="ov"><b>Is your buyer's home on the nice list?</b><span class="t">Every orange area lets buyers earn more and still qualify. Now with Placer, Contra Costa and Napa.</span><span class="btn">🎁 Open the map and check an address</span></span>
+  </a>
+  <h4>What the map tells you</h4>
+  <table>
+    <thead><tr><th>The home is in</th><th>Any eligible buyer</th><th>First-generation buyer</th></tr></thead>
+    <tbody>
+      <tr><td>A standard neighborhood</td><td class="n">up to $124K</td><td class="n">up to $186K</td></tr>
+      <tr><td>An orange (low-to-moderate income) neighborhood</td><td class="n">up to $186K</td><td class="n">up to $248K</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">Household income for everyone on the loan. First-generation means the buyer hasn't owned in 3 years and their parents never owned. These are Sacramento and Placer limits, from the 2026 area median of about $124,000. Contra Costa and Napa run higher, and the map shows each county's numbers.</p>
+  <div class="stats">
+    <div><b>100%</b><span class="lab">financing with a 660+ score</span></div>
+    <div><b>$500</b><span class="lab">minimum from the buyer</span></div>
+    <div><b>$0</b><span class="lab">monthly mortgage insurance</span></div>
+  </div>
+  <h4>⭐ Who's on the nice list: buyers to send me</h4>
+  <ul class="progs">
+    <li><strong>Renters with steady pay, little saved</strong>They need as little as $500 plus two months of payments in the bank.</li>
+    <li><strong>First-generation buyers</strong>The highest limits, up to $248K in Sacramento and Placer's orange neighborhoods and more in Contra Costa and Napa.</li>
+    <li><strong>Buyers short on closing costs</strong>Up to a $15,000 forgivable second, while funds last.</li>
+    <li><strong>Buyers who hate paying PMI</strong>No monthly mortgage insurance, even with little down.</li>
+  </ul>
+  <p class="cap">Probably not a fit: buyers who own another property, need a non-occupant co-signer or are buying in a new condo project.</p>
+</div>
+<div class="uwm">
+  <span class="lab kicker">💸 Lender special: UWM</span>
+  <h3>Up to 0.80% of the loan amount in better pricing, through Dec 31</h3>
+  <p>UWM is pricing loans up to 80 basis points better for buyers with a 700+ credit score who lock by December 31. Buyers can use it for a lower rate or lower closing costs on the same loan. Jumbo loans get the smaller 40 basis point piece.</p>
+  <p class="cap">Better pricing isn't the same as 0.80% off the rate. Ask me what it does for your buyer's numbers. Loans must lock by Dec 31, 2026.</p>
+</div>
+<div class="brk" aria-hidden="true">❄ ✦ ❄</div>
+<section>
+  <span class="lab kicker">🎄 Holiday activities to look out for</span>
+  <ul class="progs">
+    <li><strong>Country Christmas in Old Town Auburn, Sat Dec 19, 5 to 9 PM</strong>Live music, local vendors and holiday treats. Free.</li>
+    <li><strong>Santa at the Promenade, Sat and Sun, Dec 19 and 20, 11 AM to 3 PM</strong>853 Lincoln Way, downtown Auburn.</li>
+    <li><strong>'Twas the Night Before Christmas, Dec 17 to 20</strong>Placer Community Theater, 808 Lincoln Way.</li>
+  </ul>
+  <p class="cap">Source: City of Auburn community calendar and Visit Placer, checked Dec 14.</p>
+</section>
+<div class="brk" aria-hidden="true">❄ ✦ ❄</div>
+<section style="border-top:3px double var(--ink);padding-top:14px"><span class="lab kicker">❄ Rates and the market</span></section>
+<div class="ticker" aria-label="30-year conventional: mine 6.875%, national average 7.25%, Freddie Mac weekly 7.23%">
+  <div class="mine"><span class="lab">My 30-year conventional</span><b>6.875%</b></div>
+  <div><span class="lab">National daily average</span><b>7.25%</b></div>
+  <div><span class="lab">Freddie Mac weekly survey</span><b>7.23%</b></div>
+</div>
+<p class="disc">30-year fixed conventional. Mine: sample pricing, not a quote, Mon Dec 14, for a 780 score, 20% down, owner-occupied purchase with a 30-day lock. National: Mortgage News Daily's daily average for top-tier borrowers, Fri Dec 11. Freddie Mac: weekly survey, Dec 10. Your rate depends on your credit, loan and the market.</p>
+
+<article class="lead">
+  <h2>The Fed raised rates. Mortgage rates went down.</h2>
+  <p class="deck">The hike was priced in weeks ago, and Friday the 30-year national average slipped to 7.25%, its lowest since before Thanksgiving. I'm at 6.875%.</p>
+  <figure>
+    <div class="fig" id="fig" role="img" aria-label="National 30-year conventional rate, November 30 to December 11: a peak of 7.45 on December 2, easing to 7.25 on December 11."><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="24" x2="694" y1="231.7" y2="231.7" stroke="#c6c9c3" stroke-dasharray="2 4"/><text x="698" y="235.7">7.25%</text><line x1="24" x2="694" y1="155.0" y2="155.0" stroke="#c6c9c3" stroke-dasharray="2 4"/><text x="698" y="159.0">7.35%</text><line x1="24" x2="694" y1="78.3" y2="78.3" stroke="#c6c9c3" stroke-dasharray="2 4"/><text x="698" y="82.3">7.45%</text><polyline points="24.0,185.7 95.8,109.0 167.6,78.3 239.3,86.0 311.1,139.7 382.9,155.0 454.7,155.0 526.4,170.3 598.2,170.3 670.0,231.7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24.0" cy="185.7" r="3" fill="currentColor"/><circle cx="95.8" cy="109.0" r="3" fill="currentColor"/><circle cx="167.6" cy="78.3" r="5" fill="#b3261e"/><circle cx="239.3" cy="86.0" r="3" fill="currentColor"/><circle cx="311.1" cy="139.7" r="3" fill="currentColor"/><circle cx="382.9" cy="155.0" r="3" fill="currentColor"/><circle cx="454.7" cy="155.0" r="3" fill="currentColor"/><circle cx="526.4" cy="170.3" r="3" fill="currentColor"/><circle cx="598.2" cy="170.3" r="3" fill="currentColor"/><circle cx="670.0" cy="231.7" r="5" fill="currentColor"/><text x="24.0" y="288" text-anchor="middle">11/30</text><text x="95.8" y="288" text-anchor="middle">12/1</text><text x="167.6" y="288" text-anchor="middle">12/2</text><text x="239.3" y="288" text-anchor="middle">12/3</text><text x="311.1" y="288" text-anchor="middle">12/4</text><text x="382.9" y="288" text-anchor="middle">12/7</text><text x="454.7" y="288" text-anchor="middle">12/8</text><text x="526.4" y="288" text-anchor="middle">12/9</text><text x="598.2" y="288" text-anchor="middle">12/10</text><text x="670.0" y="288" text-anchor="middle">12/11</text><text class="big" x="167.6" y="64.3" text-anchor="middle">7.45% peak</text><text class="lo" x="670.0" y="259.7" text-anchor="end">7.25%</text></svg></div>
+    <figcaption class="cap">National daily average for a 30-year conventional loan, Nov 30 to Dec 11. Source: Mortgage News Daily.</figcaption>
+  </figure>
+</article>
+<section>
+  <span class="lab kicker">What happened</span>
+  <p>On Wednesday the Fed raised its key rate a quarter point, to 4% to 4.25%, in a unanimous vote. Mortgage rates barely moved, because markets had already bet on it. Thursday's inflation report matched forecasts: prices are up 3.7% from a year ago, but they dipped in November as gas fell. That calm let rates ease Friday.</p>
+  <p class="cap">Sources: Federal Reserve, Dec 9; Bureau of Labor Statistics, Dec 10; Freddie Mac, Dec 10.</p>
+</section>
+<section>
+  <span class="lab kicker">The market buyers are walking into</span>
+  <p>November home sales ran at the slowest pace since July 2010, down about 15% from a year ago. Homes took a median 39 days to sell, prices held flat at $409,400 nationally, and first-time buyers were 31% of sales. Buyers have room to ask for seller credits, and a program that needs only $500 down gets them to the table.</p>
+  <p class="cap">Source: National Association of Realtors, November 2026 existing-home sales, released Dec 9.</p>
+</section>
+<section>
+  <span class="lab kicker">What's next: my take</span>
+  <p>Fed officials now expect two more hikes in 2027. That's already in today's rates, so I don't see it pushing mortgages much higher. My call: low 7s nationally through the holidays, with January's jobs and inflation reports the next real test. If a buyer likes the payment now, any drop later is a bonus.</p>
+</section>
+<footer class="cta">
+  <h3>🎁 Got an address in Sacramento, Placer, Contra Costa or Napa?</h3>
+  <p>Text it to me and I'll tell you which tier fits, usually same day.</p>
+  <p style="font:600 15px Inter,sans-serif;color:#b3261e;margin:6px 0 8px">Happy holidays from my desk to yours! ❄</p>
+  <p class="sig">Connor Sweeney · (916) 846-5567 · connor@coasthomeloans.com<br><a href="https://sweeneylending.com">sweeneylending.com</a> · NMLS #2875791 · DRE #02222797</p>
+  <p class="fine">Rates shown are sample pricing for illustration only, not a quote, loan approval or commitment to lend. National figures are Mortgage News Daily's daily averages and Freddie Mac's weekly survey, which assume top-tier borrowers. HomeStart example: 30-year fixed rate, 360 monthly payments, $500 minimum buyer contribution. Program details are from First Citizens Bank as of November 2026 and can change or end without notice; income, asset, location and credit requirements apply, and buyers must qualify. The forgivable second may be taxable as it's forgiven; buyers should ask a tax advisor. Equal Housing Opportunity.</p>
+<svg class="garland" viewBox="0 0 820 30" aria-hidden="true"><path d="M0 8 Q20 22 40 14 T80 14 T120 14 T160 14 T200 14 T240 14 T280 14 T320 14 T360 14 T400 14 T440 14 T480 14 T520 14 T560 14 T600 14 T640 14 T680 14 T720 14 T760 14 T800 14 T820 8" fill="none" stroke="#2e5d3f" stroke-width="2"/><circle cx="20" cy="14" r="5" fill="#c8102e"/><circle cx="60" cy="20" r="5" fill="#d8a737"/><circle cx="100" cy="14" r="5" fill="#1f7a4d"/><circle cx="140" cy="20" r="5" fill="#259ed7"/><circle cx="180" cy="14" r="5" fill="#c8102e"/><circle cx="220" cy="20" r="5" fill="#d8a737"/><circle cx="260" cy="14" r="5" fill="#1f7a4d"/><circle cx="300" cy="20" r="5" fill="#259ed7"/><circle cx="340" cy="14" r="5" fill="#c8102e"/><circle cx="380" cy="20" r="5" fill="#d8a737"/><circle cx="420" cy="14" r="5" fill="#1f7a4d"/><circle cx="460" cy="20" r="5" fill="#259ed7"/><circle cx="500" cy="14" r="5" fill="#c8102e"/><circle cx="540" cy="20" r="5" fill="#d8a737"/><circle cx="580" cy="14" r="5" fill="#1f7a4d"/><circle cx="620" cy="20" r="5" fill="#259ed7"/><circle cx="660" cy="14" r="5" fill="#c8102e"/><circle cx="700" cy="20" r="5" fill="#d8a737"/><circle cx="740" cy="14" r="5" fill="#1f7a4d"/><circle cx="780" cy="20" r="5" fill="#259ed7"/></svg>
+</footer>
+</div>
+</body>
+</html>
