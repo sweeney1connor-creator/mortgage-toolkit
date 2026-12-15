@@ -191,24 +191,30 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     <div class="check">
       <h3>Check a property</h3>
       <div class="info" id="info" role="status"><b>Check an address or tap the map</b>You'll see whether the home qualifies and which buyers fit.</div>
-      <form id="srch" name="homestart-check" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:10px">
+      <form id="srch" novalidate style="display:flex;flex-direction:column;gap:10px">
+        <label for="q">Property address</label>
+        <input id="q" name="q" autocomplete="street-address" placeholder="123 Main St, Roseville, CA 95678" maxlength="200" required>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn solid" type="submit">🎁 Check address</button>
+      </form>
+      <form id="lead" name="homestart-check" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate hidden style="flex-direction:column;gap:10px;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px">
         <input type="hidden" name="form-name" value="homestart-check">
+        <input type="hidden" name="address" id="laddr" value="">
         <input type="hidden" name="tract-result" id="tres" value="">
         <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label for="q">Property address</label>
-        <input id="q" name="address" autocomplete="street-address" placeholder="123 Main St, Roseville, CA 95678" maxlength="200" required>
+        <p style="margin:0;font-weight:700">Want me to confirm this home for your buyer? <span style="font-weight:400">Optional.</span></p>
         <label for="nm">Your name</label>
-        <input id="nm" name="name" autocomplete="name" maxlength="100" required>
+        <input id="nm" name="name" autocomplete="name" maxlength="100">
         <div class="row2">
           <div style="display:flex;flex-direction:column;gap:6px"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
           <div style="display:flex;flex-direction:column;gap:6px"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" maxlength="120"></div>
         </div>
         <label for="role">I'm a</label>
-        <select id="role" name="role"><option>Home buyer</option><option>Real estate agent</option><option>Other</option></select>
-        <label class="consent"><input type="checkbox" name="ok-to-text" value="yes"> Connor can call or text me about this home. Not required.</label>
-        <p class="err" id="err" role="alert"></p>
-        <button class="btn solid" type="submit">🎁 Check address</button>
-        <p class="priv">Your details go only to Connor Sweeney, to follow up on this home search.</p>
+        <select id="role" name="role"><option>Real estate agent</option><option>Home buyer</option><option>Other</option></select>
+        <label class="consent"><input type="checkbox" name="ok-to-text" value="yes"> Connor can call or text me about this home.</label>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn" type="submit">Send to Connor</button>
+        <p class="priv">Your details go only to Connor Sweeney, to follow up on this home.</p>
       </form>
       <p class="or">Rather text? <a href="sms:+19168465567">(916) 846-5567</a></p>
     </div>
@@ -399,16 +405,14 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     layer.eachLayer(l=>{if(l.feature.properties.county)l.bringToBack()});
   }).catch(()=>{info.textContent='The tract map did not load. Refresh the page or text me the address.'});
 
-  const form=document.getElementById('srch'),err=document.getElementById('err');
+  const form=document.getElementById('srch'),err=document.getElementById('err'),lead=document.getElementById('lead'),lerr=document.getElementById('lerr');
   const q=document.getElementById('q'),nm=document.getElementById('nm'),ph=document.getElementById('ph'),em=document.getElementById('em');
   function fail(t){err.textContent=t;err.className='err on'}
+  function offer(addr,res){document.getElementById('laddr').value=addr;document.getElementById('tres').value=res;lead.hidden=false;lead.style.display='flex';lerr.className='err'}
   form.addEventListener('submit',async e=>{
     e.preventDefault();err.className='err';
     const addr=q.value.trim();
-    if(addr.length<6)return fail('Enter the full street address, city and ZIP.');
-    if(nm.value.trim().length<2)return fail('Add your name so I know who to follow up with.');
-    const phone=ph.value.replace(/[^0-9]/g,''),mail=em.value.trim();
-    if(phone.length<10&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return fail('Add a phone number or an email.');
+    if(addr.length<6)return fail('Enter the street address, city and ZIP.');
     if(!layer)return fail('The map is still loading. Try again in a moment.');
     info.textContent='Looking up that address…';
     let result='Address not found on the map';
@@ -418,17 +422,25 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
       let j=await geo(addr);
       if(!j.length&&noUnit!==addr)j=await geo(noUnit);
       if(!j.length){const parts=noUnit.split(',');if(parts.length>2)j=await geo(parts.slice(0,2).join(','))}
-      if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='I couldn\'t place that address on the map';const s=document.createElement('span');s.textContent='Try just the street number, street, city and ZIP. Either way, I got your details and will check this home myself and get back to you.';info.append(b,s)}
+      if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='I couldn\'t place that address on the map';const s=document.createElement('span');s.textContent='Try just the street number, street, city and ZIP, or tap the home on the map. You can also send it to me below and I\'ll check it myself.';info.append(b,s)}
       else{
         const lat=+j[0].lat,lng=+j[0].lon;if(pin)map.removeLayer(pin);pin=L.circleMarker([lat,lng],{radius:8,color:'#04314E',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(map);
         map.setView([lat,lng],15);const l=find(lat,lng);const f=l?l.feature:null;show(f,l);result=summary(f);
-        if(j[0].class==='highway'){const n=document.createElement('div');n.style.cssText='margin-top:8px;font-size:13px';n.textContent='Note: I found the street but not that exact house number, so this result is for the middle of the street. I\'ll confirm the exact home for you.';info.append(n);result+=' (street-level match)'}
+        if(j[0].class==='highway'){const n=document.createElement('div');n.style.cssText='margin-top:8px;font-size:13px';n.textContent='Note: I found the street but not that exact house number, so this result is for the middle of the street. Send it to me below and I\'ll confirm the exact home.';info.append(n);result+=' (street-level match)'}
       }
-    }catch(x){info.textContent='Address search is unavailable right now. I got your details and will check it myself.'}
-    document.getElementById('tres').value=result;
+    }catch(x){info.textContent='Address search is unavailable right now. Tap the home on the map, or send me the address below and I\'ll check it myself.'}
+    offer(addr,result);
+  });
+  lead.addEventListener('submit',async e=>{
+    e.preventDefault();lerr.className='err';
+    if(nm.value.trim().length<2){lerr.textContent='Add your name so I know who to follow up with.';lerr.className='err on';return}
+    const phone=ph.value.replace(/[^0-9]/g,''),mail=em.value.trim();
+    if(phone.length<10&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){lerr.textContent='Add a phone number or an email.';lerr.className='err on';return}
     try{
-      await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
-    }catch(x){}
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(lead)).toString()});
+      if(!r.ok)throw 0;
+      lead.textContent='';const b=document.createElement('p');b.style.cssText='margin:0;font-weight:700';b.textContent='Got it, thanks! I\'ll confirm this home and get back to you, usually the same day.';lead.append(b);
+    }catch(x){lerr.textContent='That didn\'t go through. Text me at (916) 846-5567 instead.';lerr.className='err on'}
   });
 
   const dlg=document.getElementById('lvd');
