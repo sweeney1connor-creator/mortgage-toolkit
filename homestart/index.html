@@ -382,11 +382,11 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
       ['First-generation buyer','up to '+K(m*1.5),'The same loan with a higher income limit, for buyers who haven\'t owned in 3 years and whose parents never owned a home.'],
       ['Household under '+K(m*0.8),'adds $15K','The $15K forgivable second toward down payment or closing costs, or the FHA closing-cost grant.']];
   }
-  function show(f,lyr){
+  function show(f,lyr,spot){
     if(sel)layer.resetStyle(sel);sel=null;
     if(lyr&&!(f&&f.properties.county)){sel=lyr;lyr.setStyle({color:'#04314E',weight:3})}
     info.textContent='';const b=document.createElement('b');const s=document.createElement('span');const d=document.createElement('div');d.style.cssText='margin-top:6px;font-size:13px';
-    if(!f){b.textContent='This address is outside the HomeStart service area';s.textContent='HomeStart covers homes in Sacramento, Placer, Contra Costa and Napa counties. I work with other programs that may fit this home, and I\'m glad to recommend the best one.';info.append(b,s);return}
+    if(!f){b.textContent=spot?'This spot is outside the HomeStart service area':'This address is outside the HomeStart service area';s.textContent='HomeStart covers homes in Sacramento, Placer, Contra Costa and Napa counties. I work with other programs that may fit this home, and I\'m glad to recommend the best one.';info.append(b,s);return}
     const p=f.properties,county=p.county||p.c||'Sacramento',isL=!p.county&&lmi(p.l);
     b.textContent='🎉 This home qualifies for HomeStart';
     s.className=isL?'yes':'';
@@ -401,9 +401,27 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
   function inPoly(x,y,poly){if(!inRing(x,y,poly[0]))return false;for(let k=1;k<poly.length;k++)if(inRing(x,y,poly[k]))return false;return true}
   function find(lat,lng){let hit=null;layer.eachLayer(l=>{if(hit)return;const g=l.feature.geometry,ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;if(ps.some(p=>inPoly(lng,lat,p)))hit=l});return hit}
   fetch('/homestart/tracts.json').then(r=>r.json()).then(gj=>{
-    layer=L.geoJSON(gj,{style,onEachFeature:(f,l)=>l.on('click',e=>{if(f.properties.county){const h=find(e.latlng.lat,e.latlng.lng);show(h?h.feature:f,h)}else show(f,l)})}).addTo(map);
+    layer=L.geoJSON(gj,{style}).addTo(map);
     layer.eachLayer(l=>{if(l.feature.properties.county)l.bringToBack()});
   }).catch(()=>{info.textContent='The tract map did not load. Refresh the page or text me the address.'});
+  function drop(lat,lng){if(pin)map.removeLayer(pin);pin=L.circleMarker([lat,lng],{radius:8,color:'#04314E',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(map)}
+  map.on('click',e=>{if(!layer)return;const{lat,lng}=e.latlng;drop(lat,lng);const l=find(lat,lng);show(l?l.feature:null,l,true)});
+  const COVER={'067':'Sacramento','061':'Placer','013':'Contra Costa','055':'Napa'};
+  function census(t){return new Promise((res,rej)=>{const cb='hs'+Date.now()+Math.floor(Math.random()*1e5),sc=document.createElement('script');let to;const done=()=>{clearTimeout(to);delete window[cb];sc.remove()};to=setTimeout(()=>{done();rej(new Error('timeout'))},10000);window[cb]=d=>{done();res(d)};sc.onerror=()=>{done();rej(new Error('net'))};sc.src='https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address='+encodeURIComponent(t)+'&benchmark=Public_AR_Current&vintage=Current_Current&layers=Census%20Tracts&format=jsonp&callback='+cb;document.head.append(sc)})}
+  async function viaCensus(t){const d=await census(t);const m=d&&d.result&&d.result.addressMatches&&d.result.addressMatches[0];if(!m)return null;const tr=(m.geographies&&m.geographies['Census Tracts']||[])[0]||{};return{lat:m.coordinates.y,lng:m.coordinates.x,state:tr.STATE||'06',fips:tr.COUNTY||null,tract:tr.BASENAME||null}}
+  async function viaOSM(t){const u='https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&countrycodes=us&viewbox=-122.66,39.33,-119.98,37.70&q='+encodeURIComponent(t);const r=await fetch(u,{headers:{'Accept':'application/json'}});const j=await r.json();if(!j.length)return null;const a=j[0].address||{};return{lat:+j[0].lat,lng:+j[0].lon,stateName:a.state||null,countyName:(a.county||'').replace(/ County$/,'')||null,street:j[0].class==='highway'}}
+  function feat(county){let f=null;layer.eachLayer(l=>{if(!f&&l.feature.properties.county===county)f=l});return f}
+  function classify(g){
+    let county=null,known=false;
+    if(g.fips){known=true;county=g.state==='06'?COVER[g.fips]||null:null}
+    else if(g.countyName){known=true;county=(!g.stateName||g.stateName==='California')&&Object.values(COVER).includes(g.countyName)?g.countyName:null}
+    if(known&&!county)return{f:null,l:null};
+    if(known&&g.tract){let hit=null;layer.eachLayer(l=>{const p=l.feature.properties;if(!hit&&p.c===county&&p.t===g.tract)hit=l});if(hit)return{f:hit.feature,l:hit}}
+    const l=find(g.lat,g.lng);
+    if(!known)return{f:l?l.feature:null,l};
+    if(l&&(l.feature.properties.c||l.feature.properties.county)===county)return{f:l.feature,l};
+    const c=feat(county);return{f:c?c.feature:{properties:{county}},l:c};
+  }
 
   const form=document.getElementById('srch'),err=document.getElementById('err'),lead=document.getElementById('lead'),lerr=document.getElementById('lerr');
   const q=document.getElementById('q'),nm=document.getElementById('nm'),ph=document.getElementById('ph'),em=document.getElementById('em');
@@ -417,16 +435,16 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     info.textContent='Looking up that address…';
     let result='Address not found on the map';
     try{
-      const geo=async t=>{const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-122.66,39.33,-119.98,37.70&q='+encodeURIComponent(t);const r=await fetch(u,{headers:{'Accept':'application/json'}});return r.json()};
       const noUnit=addr.replace(/[,\s]*(?:\b(?:apt|apartment|unit|ste|suite|spc|space|bldg|lot)\b\.?|#)\s*#?\s*(?:\d[\w-]*|[a-z])(?=\s*,|\s*$)/ig,'').replace(/\s+,/g,',').trim();
-      let j=await geo(addr);
-      if(!j.length&&noUnit!==addr)j=await geo(noUnit);
-      if(!j.length){const parts=noUnit.split(',');if(parts.length>2)j=await geo(parts.slice(0,2).join(','))}
-      if(!j.length){info.textContent='';const b=document.createElement('b');b.textContent='I couldn\'t place that address on the map';const s=document.createElement('span');s.textContent='Try just the street number, street, city and ZIP, or tap the home on the map. You can also send it to me below and I\'ll check it myself.';info.append(b,s)}
+      const tries=[addr];if(noUnit!==addr)tries.push(noUnit);
+      let g=null,ok=0,bad=0;
+      for(const t of tries){if(g)break;try{g=await viaCensus(t);ok++}catch(x){bad++}}
+      if(!g){const more=tries.slice();const parts=noUnit.split(',');if(parts.length>2)more.push(parts.slice(0,2).join(','));for(const t of more){if(g)break;try{g=await viaOSM(t);ok++}catch(x){bad++}}}
+      if(!g&&!ok)throw new Error('lookup down');
+      if(!g){info.textContent='';const b=document.createElement('b');b.textContent='I couldn\'t place that address on the map';const s=document.createElement('span');s.textContent='Try just the street number, street, city and ZIP, or tap the home on the map. You can also send it to me below and I\'ll check it myself.';info.append(b,s)}
       else{
-        const lat=+j[0].lat,lng=+j[0].lon;if(pin)map.removeLayer(pin);pin=L.circleMarker([lat,lng],{radius:8,color:'#04314E',fillColor:'#fff',fillOpacity:1,weight:3}).addTo(map);
-        map.setView([lat,lng],15);const l=find(lat,lng);const f=l?l.feature:null;show(f,l);result=summary(f);
-        if(j[0].class==='highway'){const n=document.createElement('div');n.style.cssText='margin-top:8px;font-size:13px';n.textContent='Note: I found the street but not that exact house number, so this result is for the middle of the street. Send it to me below and I\'ll confirm the exact home.';info.append(n);result+=' (street-level match)'}
+        drop(g.lat,g.lng);map.setView([g.lat,g.lng],15);const{f,l}=classify(g);show(f,l);result=summary(f);
+        if(g.street&&f){const n=document.createElement('div');n.style.cssText='margin-top:8px;font-size:13px';n.textContent='Note: I found the street but not that exact house number, so this result is for the middle of the street. Send it to me below and I\'ll confirm the exact home.';info.append(n);result+=' (street-level match)'}
       }
     }catch(x){info.textContent='Address search is unavailable right now. Tap the home on the map, or send me the address below and I\'ll check it myself.'}
     offer(addr,result);
