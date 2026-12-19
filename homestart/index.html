@@ -186,7 +186,7 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
   </div>
   <div class="mapgrid">
     <div class="mapbox" id="mapbox"><div id="lmap" role="region" aria-label="Street map of Sacramento, Placer, Contra Costa and Napa counties with qualifying census tracts shaded orange"></div>
-      <div class="legend"><span><i style="background:#FF4300"></i>Low income tract</span><span><i style="background:#FF8A55"></i>Moderate income tract</span><button type="button" class="lvbtn" data-lv>What these mean</button></div>
+      <div class="legend"><span><i style="background:#FF4300"></i>Low income tract</span><span><i style="background:#FF8A55"></i>Moderate income tract</span><span><i style="background:transparent;border:1px solid var(--muted)"></i>Unshaded: still eligible, standard limits</span><button type="button" class="lvbtn" data-lv>What these mean</button></div>
     </div>
     <div class="check">
       <h3>Check a property</h3>
@@ -388,9 +388,9 @@ dialog.lv::backdrop{background:rgba(2,26,41,.55)}
     info.textContent='';const b=document.createElement('b');const s=document.createElement('span');const d=document.createElement('div');d.style.cssText='margin-top:6px;font-size:13px';
     if(!f){b.textContent=spot?'This spot is outside the HomeStart service area':'This address is outside the HomeStart service area';s.textContent='HomeStart covers homes in Sacramento, Placer, Contra Costa and Napa counties. I work with other programs that may fit this home, and I\'m glad to recommend the best one.';info.append(b,s);return}
     const p=f.properties,county=p.county||p.c||'Sacramento',isL=!p.county&&lmi(p.l);
-    b.textContent='🎉 This home qualifies for HomeStart';
+    b.textContent=isL?'🎉 Qualifies for HomeStart: higher income limits':'✅ Qualifies for HomeStart: standard income limits';
     s.className=isL?'yes':'';
-    s.textContent=isL?'It\'s in a low-to-moderate income neighborhood, so buyers can earn more and still qualify, and the extra help opens up. Here\'s every way a buyer can qualify:':'It\'s in a standard neighborhood. Here\'s every way a buyer can qualify:';
+    s.textContent=isL?'It\'s in a low-to-moderate income neighborhood, so buyers can earn more and still qualify, and the extra help opens up. Here\'s every way a buyer can qualify:':'This home isn\'t in a shaded low-to-moderate income area, but every home in the county is eligible. The standard income limits apply. Here\'s every way a buyer can qualify:';
     const ul=document.createElement('ul');ul.className='tiers';
     for(const[w,lim,what]of ways(county,isL)){const li=document.createElement('li');const t=document.createElement('span');const h=document.createElement('strong');h.textContent=w;const v=document.createElement('em');v.textContent=' · '+lim;const x=document.createElement('small');x.textContent=what;t.append(h,v,x);li.append(t);ul.append(li)}
     const where=p.county?p.county+' County':county+' County · tract '+p.t+' · '+LV[p.l]+(p.p?' ('+Number(p.p).toFixed(0)+'% of area median)':'');
